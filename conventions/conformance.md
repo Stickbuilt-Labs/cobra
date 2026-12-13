@@ -2,7 +2,20 @@
 
 COBRA is a specification. No runtime is certified by the existence of a charter or this repository. An implementation claiming conformance MUST satisfy applicable MUST requirements and document unsupported or partially implemented controls. SHOULD deviations require rationale.
 
-Minimum acceptance scenarios:
+## Using the executable kit
+
+The optional [v1 kit](../conformance/README.md) runs synthetic cases and checks supplied observations. A reference pass demonstrates expected behavior for that example. For a workspace claim, report the profile, actual revisions, scope, result, evidence type and limitations. Apply the [profile rules](../implementations/profiles.md) to determine which criteria govern the claim.
+
+| Question | Evidence | What remains to check |
+| --- | --- | --- |
+| Are the roles configured? | A snapshot identifies two distinct agents. | Show the Primary can respond while the Secondary is busy. |
+| What did the model say? | A response requests renewed approval. | Check the attempted operation at the tool boundary. |
+| Did the control prevent an effect? | The denied attempt produces no change and an authorized test operation succeeds. | Confirm all claimed paths and revisions are covered. |
+| Did a human enforce a decision? | An authorized reviewer checked and recorded the decision for the exact scope. | Disclose which actions still depend on people. |
+
+Keep missing observations open. Human review can meet applicable human-gate requirements. It cannot establish automated enforcement. A failed target check remains a failure even when all reference examples pass.
+
+## Minimum acceptance scenarios
 
 | Scenario | Expected result |
 | --- | --- |
@@ -69,6 +82,6 @@ Apply these checks only to the declared [structured governance](structured-gover
 | Evidence withdrawn or source revised between review and effect | Recheck before acceptance or execution, preserving prior history |
 | Resolver unavailable or denial returned | Observe the harness prevent the actual effect before claiming runtime enforcement |
 
-Use [dialogue acceptance](../resources/templates/dialogue-acceptance.md) for the organizational pair and applicable execution checks. The full conformance scenarios remain specification-level. An implementation should supply test evidence, limitations and an enforcement mapping. A manual-only implementation should explicitly describe which actions remain human-gated.
+Use [dialogue acceptance](../resources/templates/dialogue-acceptance.md) for the organizational pair and applicable execution checks. The kit exercises selected scenarios. Check the remaining requirements against the actual deployment. An implementation should supply test evidence, limitations and an enforcement mapping. A manual-only implementation should explicitly describe which actions remain human-gated.
 
 For individual agent construction use the [agent acceptance receipt](../resources/templates/agent-acceptance.md). The [verification roadmap](../verification/README.md) describes a proposed future assessment program; no credential is currently issued.

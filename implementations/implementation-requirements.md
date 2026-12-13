@@ -39,6 +39,8 @@ An organizational implementation may be described as validated and complete only
 
 Record status, evidence, scope, harness version (if available), COBRA revision and test date for every criterion. A documentation-backed proposal is not a validated implementation. Missing applicable evidence remains open; disclosed limitations do not become passing tests. Do not claim full COBRA conformance unless applicable MUST requirements are actually met.
 
+For repeatable pilot checks, use the [conformance kit](../conformance/README.md) or supply equivalent evidence. Keep private receipts with the tested scope and revision. A template with distinct agent IDs addresses configuration only. I-03 also requires observed independent scheduling.
+
 ## Definition of Done: individual workspace bootstrap
 
 Every standalone workspace must use the shared [workspace setup acceptance criteria](../resources/templates/bootstrap-receipt.md) and any harness-specific checks. An attached executor instead uses the predefined [execution receipt](../resources/templates/execution-receipt.md) and retains the existing organization's authority and records. The agent evaluates these criteria and presents evidence to the user. The user approves local governance and decisions, not the acceptance standard itself.

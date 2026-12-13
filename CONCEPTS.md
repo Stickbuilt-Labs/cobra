@@ -35,6 +35,8 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Governance resolver | The mechanism that determines effective governance and rejects invalid or ambiguous configurations. |
 | Structured governance | An optional [machine-readable representation](conventions/structured-governance.md) of approved charter and policy clauses, linked to their source revisions. |
 | Obligation | A duty owed by a responsible party under a rule. Each triggering occurrence creates a distinct record with a checkpoint, evidence requirements and status. |
+| Conformance fixture | A controlled test input with an expected outcome linked to a convention or acceptance criterion. |
+| Observation | An actual result recorded for a particular test scope and revision, with a reference to the supporting evidence. |
 | Enforcement | A control that applies a decision where an action or state change would take effect. |
 | Resource / domain resource | On-demand information or reusable procedural material available to a domain. An MCP Resource is a narrower protocol-specific term. |
 | Operational state | Current work, ownership, approvals, open duties, continuation triggers and references needed to decide the next action. |

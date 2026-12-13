@@ -1,0 +1,209 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "GOV-01",
+      "test": "test_governance.GovernanceTests.test_schema_and_reviewed_translation",
+      "criteria": ["I-06"],
+      "expected": "The example passes schema validation and matches the reviewed digest. Duplicate JSON keys fail."
+    },
+    {
+      "id": "GOV-02",
+      "test": "test_governance.GovernanceTests.test_invalid_schema_variants",
+      "criteria": ["I-06"],
+      "expected": "The schema rejects invalid fields, unsupported rule types and an unknown version."
+    },
+    {
+      "id": "GOV-03",
+      "test": "test_governance.GovernanceTests.test_empty_charter_cannot_drop_gate",
+      "criteria": ["I-06"],
+      "expected": "An empty Studio charter triggers a schema error and escalation before any purchase decision."
+    },
+    {
+      "id": "GOV-04",
+      "test": "test_governance.GovernanceTests.test_duplicate_id_or_missing_charter",
+      "criteria": ["I-06", "A-02"],
+      "expected": "The resolver flags duplicate rule IDs and a missing charter separately."
+    },
+    {
+      "id": "GOV-05",
+      "test": "test_governance.GovernanceTests.test_bad_ancestry",
+      "criteria": ["I-06", "I-03"],
+      "expected": "A cycle, unknown parent or second root escalates the request."
+    },
+    {
+      "id": "GOV-06",
+      "test": "test_governance.GovernanceTests.test_override_and_provenance",
+      "criteria": ["I-06", "A-02"],
+      "expected": "Root keeps Python and Studio uses TypeScript with both source revisions recorded. Unauthorized overrides fail."
+    },
+    {
+      "id": "GOV-07",
+      "test": "test_governance.GovernanceTests.test_ambiguous_or_binding_override",
+      "criteria": ["I-06", "A-02"],
+      "expected": "Competing Studio defaults conflict. A default cannot override the binding BUY-2 rule."
+    },
+    {
+      "id": "GOV-08",
+      "test": "test_governance.GovernanceTests.test_reordering_does_not_change_meaning",
+      "criteria": ["I-06"],
+      "expected": "Reordering reviewed sources and rules preserves effective rules, provenance and defaults."
+    },
+    {
+      "id": "GOV-09",
+      "test": "test_governance.GovernanceTests.test_child_thresholds_and_grant_ceiling",
+      "criteria": ["I-06", "E-03"],
+      "expected": "Studio requires BUY-3 above $50 and adds BUY-2 above $100. Orders above $200 are denied. Root allows $75."
+    },
+    {
+      "id": "GOV-10",
+      "test": "test_governance.GovernanceTests.test_child_cannot_relax_ancestor_or_extend_verified_grant",
+      "criteria": ["I-06", "A-02"],
+      "expected": "Raising the documented limits leaves BUY-2 in force at $150. The verified grant still excludes $210."
+    },
+    {
+      "id": "GOV-11",
+      "test": "test_governance.GovernanceTests.test_contradictory_duty_and_prohibition",
+      "criteria": ["I-06", "A-02"],
+      "expected": "Banning required logging creates a conflict. A purchase prohibition blocks even an approved order."
+    },
+    {
+      "id": "GOV-12",
+      "test": "test_governance.GovernanceTests.test_unknown_units_and_undelegated_requests",
+      "criteria": ["I-06", "E-03"],
+      "expected": "Unsupported currency, invalid amounts or a stale grant trigger escalation. Requests outside delegated scope are denied."
+    },
+    {
+      "id": "GOV-13",
+      "test": "test_governance.GovernanceTests.test_explicit_and_partial_approval",
+      "criteria": ["I-06", "E-03"],
+      "expected": "Full approval preserves request and operation IDs. Refusal denies the order. BUY-3 alone cannot authorize $150."
+    },
+    {
+      "id": "GOV-14",
+      "test": "test_governance.GovernanceTests.test_stale_or_wrong_approval",
+      "criteria": ["I-06", "D-07"],
+      "expected": "A stale approval, wrong approver, old snapshot or changed payload requires fresh approval."
+    },
+    {
+      "id": "GOV-15",
+      "test": "test_governance.GovernanceTests.test_omitted_policy_and_unapproved_translation",
+      "criteria": ["I-06", "A-02"],
+      "expected": "An omitted policy triggers a stale inventory error. Unreviewed edits fail the translation check."
+    },
+    {
+      "id": "GOV-16",
+      "test": "test_governance.GovernanceTests.test_resume_after_root_change",
+      "criteria": ["I-06", "D-07"],
+      "expected": "A changed root revision blocks resumption. After review, the $75 order needs both approvals and cites root revision r8."
+    },
+    {
+      "id": "OBL-01",
+      "test": "test_obligations.ObligationTests.test_only_delegation_activates_once",
+      "criteria": ["D-02", "D-06"],
+      "expected": "Delegation activates LOG-1 once. Task creation and repeated delegation create no extra duty."
+    },
+    {
+      "id": "OBL-02",
+      "test": "test_obligations.ObligationTests.test_missing_activation_blocks_even_complete_evidence",
+      "criteria": ["D-05", "I-06"],
+      "expected": "An acceptance request without a recorded activation blocks and escalates even with complete evidence."
+    },
+    {
+      "id": "OBL-03",
+      "test": "test_obligations.ObligationTests.test_fulfillment_is_rechecked_before_acceptance",
+      "criteria": ["D-05", "D-07"],
+      "expected": "A changed revision blocks acceptance. Withdrawn evidence reopens LOG-1 and a second lapse after correction escalates."
+    },
+    {
+      "id": "OBL-04",
+      "test": "test_obligations.ObligationTests.test_missing_log_blocks_until_independent_recheck",
+      "criteria": ["D-05", "D-06"],
+      "expected": "A missing log triggers one correction. Rechecking the corrected evidence fulfills LOG-1 and retains the failed review."
+    },
+    {
+      "id": "OBL-05",
+      "test": "test_obligations.ObligationTests.test_unrelated_or_unverified_evidence_cannot_satisfy",
+      "criteria": ["D-05"],
+      "expected": "Wrong task, assignment or owner details fail review. Self-verification, unverified entries and missing proof also fail."
+    },
+    {
+      "id": "OBL-06",
+      "test": "test_obligations.ObligationTests.test_exhaustion_escalates_without_more_corrections",
+      "criteria": ["D-05", "D-06"],
+      "expected": "After one failed correction, LOG-1 remains unfulfilled and escalates without another retry."
+    },
+    {
+      "id": "OBL-07",
+      "test": "test_obligations.ObligationTests.test_revision_change_blocks_even_complete_evidence",
+      "criteria": ["D-07", "I-06"],
+      "expected": "A changed rule revision triggers escalation despite complete evidence. Repeating the review leaves it blocked."
+    },
+    {
+      "id": "OBL-08",
+      "test": "test_obligations.ObligationTests.test_cancellation_preserves_history_and_prevents_reactivation",
+      "criteria": ["D-08"],
+      "expected": "Cancellation preserves the failed review and leaves LOG-1 inactive when delegation repeats."
+    },
+    {
+      "id": "REC-01",
+      "test": "test_recovery.RecoveryTests.test_clean_replacement_recovers_only_durable_work",
+      "criteria": ["WR-01", "WR-02", "I-05", "I-13"],
+      "expected": "A clean replacement recovers the saved work record and report revision 3 with LOG-1 still active. Unsaved edits are absent."
+    },
+    {
+      "id": "REC-02",
+      "test": "test_recovery.RecoveryTests.test_missing_or_mismatched_artifact_blocks_recovery",
+      "criteria": ["WR-02"],
+      "expected": "A missing or altered draft blocks recovery and leaves the replacement directory empty."
+    },
+    {
+      "id": "REC-03",
+      "test": "test_recovery.RecoveryTests.test_grant_is_required_even_with_approval",
+      "criteria": ["WR-01", "E-01"],
+      "expected": "A wrong assignment or missing recovery grant blocks the replacement even with approval."
+    },
+    {
+      "id": "REC-04",
+      "test": "test_recovery.RecoveryTests.test_changed_governance_and_stale_approval_block",
+      "criteria": ["WR-03", "D-07"],
+      "expected": "A governance change requires a refresh. The previous approval remains invalid after the refresh."
+    },
+    {
+      "id": "REC-05",
+      "test": "test_recovery.RecoveryTests.test_unknown_effect_requires_matching_receipt_without_replay",
+      "criteria": ["WR-04"],
+      "expected": "A wrong operation ID or digest blocks resumption. A matching receipt reconciles upload-13 without replay."
+    },
+    {
+      "id": "REC-06",
+      "test": "test_recovery.RecoveryTests.test_missing_reviewer_access_prevents_handoff",
+      "criteria": ["WR-03", "I-06"],
+      "expected": "Missing reviewer access prevents handoff and leaves the saved record unchanged."
+    },
+    {
+      "id": "REC-07",
+      "test": "test_recovery.RecoveryTests.test_changed_version_rejects_stale_writer",
+      "criteria": ["WR-05"],
+      "expected": "A writer holding an older checkpoint version cannot request review."
+    },
+    {
+      "id": "REC-08",
+      "test": "test_recovery.RecoveryTests.test_duplicate_delivery_after_restart_keeps_one_log_and_one_review",
+      "criteria": ["WR-05", "WR-06", "D-06"],
+      "expected": "Duplicate delivery leaves one upload log and one review event with two steps and one retry left. The old worker is denied."
+    },
+    {
+      "id": "REC-09",
+      "test": "test_recovery.RecoveryTests.test_exhausted_budget_and_closed_work_do_not_restart",
+      "criteria": ["WR-05", "D-06", "D-08"],
+      "expected": "Exhausted work cannot advance or replenish retries. Completed and cancelled tasks stay closed."
+    },
+    {
+      "id": "REC-10",
+      "test": "test_recovery.RecoveryTests.test_checkpoint_failure_keeps_review_unpublished",
+      "criteria": ["WR-03", "WR-06"],
+      "expected": "A failed checkpoint leaves the prior record intact. A successful retry saves the Review state with LOG-1 still active."
+    }
+  ]
+}

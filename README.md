@@ -67,6 +67,7 @@ The agent guides the setup. You approve your charter and any changes to permissi
 | [Interoperability](conventions/interoperability.md) | Existing industry formats and terminology |
 | [External standards and comparisons](references/README.md) | Related specifications, academic prior art and improvement candidates |
 | [Conformance](conventions/conformance.md) | Acceptance scenarios and implementation limitations |
+| [Conformance kit v1](conformance/README.md) | Run offline examples, check a workspace snapshot and compare harness evidence |
 
 ## Three pillars
 
@@ -191,6 +192,18 @@ flowchart TD
 
 An archetype suggests a design; a role assigns responsibility; a manifest identifies an actual agent. None grants authority on its own.
 
+## Test the conventions
+
+A model can ask for renewed approval while a tool still completes a write. The [conformance kit](conformance/README.md) separates configuration checks, model responses, runtime outcomes and human review. Try the [deliberately failing example](conformance/examples/expired-approval.json) to see the distinction.
+
+With the [reference dependency](conformance/requirements.txt) installed, run the offline checks from the repository root.
+
+```sh
+python -B conformance/run.py
+```
+
+The runner identifies untested harness scenarios separately. No account or live agent is required. The [verification program](verification/README.md) remains a proposal.
+
 ## Repository structure
 
 - [conventions/](conventions/architecture.md): normative conventions. MUST means required for conformance; SHOULD means recommended unless a justified exception applies; MAY means optional.
@@ -201,6 +214,7 @@ An archetype suggests a design; a role assigns responsibility; a manifest identi
 - [skills/](skills/README.md): optional, domain-agnostic skills.
 - [routines/](routines/README.md): recommended recurring workflows.
 - [feedback/](feedback/README.md): voluntary zero-token feedback conventions.
+- [conformance/](conformance/README.md) contains the optional test catalog, fixtures and local runner.
 - [verification/](verification/README.md): proposed evidence-based verification program.
 - [references/](references/README.md): external standards, prior art and comparative research.
 

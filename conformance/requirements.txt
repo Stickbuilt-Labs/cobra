@@ -1,0 +1,2 @@
+# Only the structured governance reference examples use this dependency.
+jsonschema==4.26.0

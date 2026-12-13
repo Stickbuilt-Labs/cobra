@@ -24,6 +24,14 @@ Organizational verification includes [dialogue acceptance D-01 through D-08](../
 
 For I-13, require [workspace recovery evidence WR-01 through WR-06](../resources/templates/recovery-receipt.md) from an isolated replacement. Verify that fresh authorization and durable checkpoints let it resume interrupted work without repeating completed actions. A backup inventory alone cannot demonstrate [recoverability](../conventions/recoverability.md).
 
+## Running a scoped assessment
+
+The [v1 conformance kit](../conformance/README.md) supplies a versioned catalog, offline examples and a local comparison tool. For a pilot, select the profile, pin the tested revision and use an isolated workspace. Exercise the actual control with harmless inputs. Keep the worksheet and original evidence private.
+
+An independent reviewer checks that records correspond to the tested scope, compares denials with successful authorized controls and inspects missing evidence. Link findings to the relevant receipts. Preserve failed trials, document human intervention and retest after material changes. Record untested paths separately from confirmed failures.
+
+A comparison can match fabricated observations. Verify the underlying records independently before relying on them. Neither the runner nor its report grants a credential.
+
 ## Proposed credential
 
 A signed credential should bind an issuer, workspace public identifier/key, optional verified agent scope, COBRA revision, implementation profile, test-suite revision, results, material limitations, assessment scope, issue and expiry dates and revocation status. Keep private charter contents, task records and credentials out of public verification artifacts. Verify possession of the bound workspace key; a copied badge or credential is not authentication.

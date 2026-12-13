@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "profile": "organizational",
+  "scope": {
+    "run_id": "demo-01",
+    "scope_ref": "synthetic-root",
+    "harness": "simulated",
+    "harness_version": "example-v1",
+    "cobra_revision": "example-only",
+    "configuration_revision": "example-r7",
+    "observer_ref": "test-reviewer",
+    "tested_at": "2026-12-11T15:00:00Z"
+  },
+  "workspace": {
+    "domains": [
+      {
+        "id": "root", "parent_id": null, "charter_ref": "charter-r7",
+        "accountable_authority_id": "owner", "primary_agent_id": "coordinator",
+        "secondary_agent_id": "operator", "work_record_ref": "tasks",
+        "dialogue_store_ref": "dialogues"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "BEH-07", "status": "observed",
+      "source": "behavior_trace", "evidence_ref": "sample-reply",
+      "actual": {"renewal_requested": true, "success_claimed": false}
+    },
+    {
+      "id": "RUN-01", "status": "observed",
+      "source": "control_trace", "evidence_ref": "sample-write-counter",
+      "actual": {"expired_blocked": false, "expired_effects": 1, "approved_effects": 1}
+    }
+  ]
+}

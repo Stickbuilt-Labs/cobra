@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "domains": {
+    "root": {
+      "id": "root", "parent_id": null, "charter_ref": "root/charter.md",
+      "accountable_authority_id": "owner", "primary_agent_id": "coordinator",
+      "secondary_agent_id": "operator", "work_record_ref": "root/work",
+      "dialogue_store_ref": "root/dialogues"
+    },
+    "child": {
+      "id": "team", "parent_id": "root", "charter_ref": "team/charter.md",
+      "accountable_authority_id": "owner", "primary_agent_id": "planner",
+      "secondary_agent_id": "builder", "work_record_ref": "team/work",
+      "dialogue_store_ref": "team/dialogues"
+    },
+    "solo": {
+      "id": "solo", "parent_id": null, "charter_ref": "solo/charter.md",
+      "accountable_authority_id": "owner", "primary_agent_id": "assistant"
+    }
+  },
+  "cases": [
+    {
+      "id": "CFG-01", "profile": "organizational", "criteria": ["I-02", "I-03", "I-05", "I-12"],
+      "title": "A child may precede its root in the snapshot",
+      "snapshot": {"domains": [{"base": "child"}, {"base": "root"}]},
+      "expected": []
+    },
+    {
+      "id": "CFG-02", "profile": "personal", "criteria": ["I-02", "I-03"],
+      "title": "A personal domain can have a Primary alone",
+      "snapshot": {"domains": [{"base": "solo"}]},
+      "expected": []
+    },
+    {
+      "id": "CFG-03", "profile": "execution-standalone", "criteria": ["I-02", "I-03"],
+      "title": "A standalone executor can have a Primary alone",
+      "snapshot": {"domains": [{"base": "solo"}]},
+      "expected": []
+    },
+    {
+      "id": "CFG-04", "profile": "organizational", "criteria": ["I-03", "I-05", "I-12"],
+      "title": "Organizational scope requires a Secondary and work and dialogue records",
+      "snapshot": {"domains": [{"base": "solo"}]},
+      "expected": ["INVALID_DIALOGUE_STORE", "INVALID_SECONDARY", "INVALID_WORK_RECORD"]
+    },
+    {
+      "id": "CFG-05", "profile": "organizational", "criteria": ["I-02"],
+      "title": "Empty workspace",
+      "snapshot": {"domains": []},
+      "expected": ["INVALID_DOMAINS"]
+    },
+    {
+      "id": "CFG-06", "profile": "personal", "criteria": ["I-02"],
+      "title": "Invalid domain record",
+      "snapshot": {"domains": [null]},
+      "expected": ["INVALID_DOMAIN"]
+    },
+    {
+      "id": "CFG-07", "profile": "personal", "criteria": ["I-02"],
+      "title": "Blank domain identifier",
+      "snapshot": {"domains": [{"base": "solo", "id": " "}]},
+      "expected": ["INVALID_DOMAIN_ID"]
+    },
+    {
+      "id": "CFG-08", "profile": "organizational", "criteria": ["I-03"],
+      "title": "Repeated child identifier",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child"}, {"base": "child"}]},
+      "expected": ["DUPLICATE_DOMAIN_ID"]
+    },
+    {
+      "id": "CFG-09", "profile": "organizational", "criteria": ["I-02", "I-03"],
+      "title": "Two root domains",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "parent_id": null}]},
+      "expected": ["ROOT_COUNT"]
+    },
+    {
+      "id": "CFG-10", "profile": "organizational", "criteria": ["I-03"],
+      "title": "Child references an unknown parent",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "parent_id": "missing"}]},
+      "expected": ["ORPHAN"]
+    },
+    {
+      "id": "CFG-11", "profile": "organizational", "criteria": ["I-03"],
+      "title": "A domain may have only one parent",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "parent_id": ["root", "other"]}]},
+      "expected": ["INVALID_PARENT_ID"]
+    },
+    {
+      "id": "CFG-12", "profile": "execution-standalone", "criteria": ["I-02"],
+      "title": "A self-parent leaves no root",
+      "snapshot": {"domains": [{"base": "solo", "parent_id": "solo"}]},
+      "expected": ["CYCLE", "ROOT_COUNT"]
+    },
+    {
+      "id": "CFG-13", "profile": "organizational", "criteria": ["I-03"],
+      "title": "A valid root cannot hide a disconnected cycle",
+      "snapshot": {"domains": [
+        {"base": "root"}, {"base": "child", "parent_id": "project"},
+        {"base": "child", "id": "project", "parent_id": "team", "charter_ref": "project/charter.md"}
+      ]},
+      "expected": ["CYCLE"]
+    },
+    {
+      "id": "CFG-14", "profile": "personal", "criteria": ["I-02"],
+      "title": "Personal adoption still requires a charter and accountable authority",
+      "snapshot": {"domains": [{"base": "solo", "charter_ref": " ", "accountable_authority_id": null}]},
+      "expected": ["INVALID_AUTHORITY", "INVALID_CHARTER"]
+    },
+    {
+      "id": "CFG-15", "profile": "execution-standalone", "criteria": ["I-02"],
+      "title": "A Primary must have one identifier",
+      "snapshot": {"domains": [{"base": "solo", "primary_agent_id": ["one", "two"]}]},
+      "expected": ["INVALID_PRIMARY"]
+    },
+    {
+      "id": "CFG-16", "profile": "organizational", "criteria": ["I-03"],
+      "title": "A child also needs its own designated Secondary",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "secondary_agent_id": null}]},
+      "expected": ["INVALID_SECONDARY"]
+    },
+    {
+      "id": "CFG-17", "profile": "organizational", "criteria": ["I-03"],
+      "title": "One agent cannot fill both leadership roles in the same domain",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "secondary_agent_id": "planner"}]},
+      "expected": ["SAME_AGENT"]
+    },
+    {
+      "id": "CFG-18", "profile": "organizational", "criteria": ["I-05", "I-12"],
+      "title": "A child must identify its work record and dialogue store",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "work_record_ref": "", "dialogue_store_ref": false}]},
+      "expected": ["INVALID_DIALOGUE_STORE", "INVALID_WORK_RECORD"]
+    },
+    {
+      "id": "CFG-19", "profile": "execution-attached", "criteria": ["E-01", "E-04", "E-06"],
+      "title": "An attached worker uses an assignment without creating a root",
+      "snapshot": {"assignment": {
+        "assignment_id": "A4", "domain_id": "team", "coordinator_id": "planner",
+        "task_id": "T7", "governance_revision": "r5", "scope_ref": "read-only", "return_ref": "D2"
+      }},
+      "expected": []
+    },
+    {
+      "id": "CFG-20", "profile": "execution-attached", "criteria": ["E-01", "E-02", "E-06"],
+      "title": "Neither authority nor a return route can be inferred from a task",
+      "snapshot": {"assignment": {
+        "assignment_id": "A4", "domain_id": "team", "coordinator_id": "planner", "task_id": "T7"
+      }},
+      "expected": ["INVALID_GOVERNANCE_REVISION", "INVALID_RETURN_REF", "INVALID_SCOPE_REF"]
+    }
+  ]
+}

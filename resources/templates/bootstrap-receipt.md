@@ -21,6 +21,7 @@ This is COBRA's predefined workspace bootstrap Definition of Done and evidence r
 - If approved: owner, scope, schedule, retention, resource limits and output location:
 - Automatic collector and non-inference scheduler availability / zero-token verification (or deferred / manual only):
 - External sharing: off / unavailable (no receiver in current release); separate consent required for future participation:
+- Optional conformance kit version, profile, run reference, private evidence and unresolved cases
 - Remaining manual steps or blockers:
 
 ## Verification
