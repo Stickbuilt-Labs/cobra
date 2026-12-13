@@ -68,6 +68,10 @@ def check(snapshot: dict, profile: str) -> list[str]:
         for key, code in required.items():
             if not _text(domain.get(key)):
                 defects.add("INVALID_" + code)
+        refs = domain.get("knowledge_base_refs")
+        if not isinstance(refs, list) or not refs or not all(
+                isinstance(ref, str) and ref.strip() for ref in refs):
+            defects.add("INVALID_KNOWLEDGE_BASE_REFS")
         primary = domain.get("primary_agent_id")
         secondary = domain.get("secondary_agent_id")
         if profile == "organizational" and _text(primary) and primary == secondary:

@@ -6,7 +6,7 @@
   "charter_ref": "charter.md",
   "policies_ref": null,
   "resource_refs": [],
-  "knowledge_base_refs": [],
+  "knowledge_base_refs": ["knowledge/README.md"],
   "work_record_ref": null,
   "primary_agent_id": "primary-example",
   "secondary_agent_id": "secondary-example",

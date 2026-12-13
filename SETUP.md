@@ -18,11 +18,15 @@ Determine whether this is:
 
 Use [the root charter questionnaire](resources/templates/root-charter-interview.md). Ask concise questions in manageable groups; reuse information already supplied. Let the user defer nonessential choices. Do not invent permissions, identities, mandates or approval boundaries.
 
-Start with name and purpose, the human with authority, allowed work and approval gates. Then confirm knowledge and work record locations, and whether management roles should be combined or separate.
+Start with name and purpose, the human with authority, allowed work and approval gates. Then identify at least one [knowledge base](conventions/context.md#external-knowledge-bases) for the domain, the work record and management responsibilities.
+
+Reuse an approved collection where possible. For a new private knowledge base, offer the personal or team starter from [ARK](https://github.com/Stickbuilt-Labs/ARK). For an existing one, offer ARK's read-only review. Keep the current layout and permission boundaries. Adopting ARK is optional.
 
 ## 3. Draft the root domain
 
 Prepare a local [root charter](resources/templates/root-charter.md) and a domain manifest using [domain.json](resources/templates/domain.json). Identify exactly one root domain with no parent, one Root Domain Primary, an accountable human and, for organizational adoption, a distinct Root Domain Secondary. Create [policies](resources/templates/policies.md) only if needed; no empty policies document is required.
+
+Replace the example `knowledge_base_refs` value with one or more real references. Record how each resolves, who maintains it and which roles may use it. If a source is undecided, keep the domain in draft.
 
 The root charter is the durable canonical governing document. The template is a draft, never an automatic grant of privileges. Use conservative proposed defaults, retain all existing stronger constraints and show the completed draft to the authorized human for explicit approval. Record the decision and revision.
 
@@ -47,6 +51,8 @@ As part of standalone onboarding, offer the [COBRA Feedback review](routines/cob
 ## 5. Verify
 
 Use the [agent acceptance receipt](resources/templates/agent-acceptance.md) for each leadership agent and [the bootstrap receipt](resources/templates/bootstrap-receipt.md), which defines the workspace Definition of Done, plus harness-specific checks and applicable [conformance scenarios](conventions/conformance.md). The agent evaluates these predefined criteria; the user approves local decisions and reviews the result, rather than inventing a setup acceptance standard. Test in a harmless, read-only or sandboxed scope first. Verify that the primary agent can locate its approved governance in a new invocation, identify its domain and authority, distinguish a question from a task, plan a sample goal, and stop at a simulated approval boundary.
+
+For every domain in scope, verify each declared source with an authorized role in a fresh session. Locate and cite a sample record, identify where updates belong and confirm the access boundary using approved evidence. Distinguish untested access from a failed lookup. A structural check cannot prove either access or recovery.
 
 For organizational scope, test all applicable [dialogue acceptance checks](resources/templates/dialogue-acceptance.md), including Primary availability during Secondary execution, event-triggered review, recursive delegation and termination.
 
