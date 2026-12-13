@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "mapping": "cobra-a2a/1",
+    "assignmentId": "a-7",
+    "taskId": "t-4",
+    "goalId": "g-2",
+    "dialogueId": "d-3",
+    "domainId": "inventory",
+    "coordinator": "secondary",
+    "worker": "counter",
+    "governance": "policy@4",
+    "approvalRef": "ok-1",
+    "action": "sum",
+    "source": "counts@2",
+    "output": "total@1"
+  },
+  "input": [12, 18, 20]
+}

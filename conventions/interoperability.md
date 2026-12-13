@@ -28,6 +28,10 @@ An implementation claiming conformance MUST document how native instruction hier
 
 A native conversation, thread or remote protocol Task may carry a dialogue but is not equivalent to its durable coordination state. Map events, participant identity, ownership, review, retry and terminal status explicitly. See [dialogue](dialogue.md).
 
+## Cross-harness execution
+
+The optional [A2A mapping](a2a.md) links a COBRA assignment to a remote task and verified outputs to a receipt. The [example](../resources/a2a/README.md) shows how a coordinator can recover a lost reply without repeating the job. Use existing native handoffs where they already meet the same organizational needs.
+
 ## Agent construction interoperability
 
 A COBRA agent manifest declares organizational semantics and authorized construction intent. It is not an executable runtime definition. Map it to a native harness or an existing portable specification when supported; retain native semantics and disclose gaps. See [construction](construction.md).
@@ -37,7 +41,7 @@ A COBRA agent manifest declares organizational semantics and authorized construc
 
 ## Further research and proposed mappings
 
-The [external standards catalog](../references/README.md) distinguishes organizational models, runtime specifications, metadata schemas, protocols and implementation guidance. The [comparative review](../references/comparison.md) identifies possible mappings and limitations; [improvement candidates](../references/improvement-candidates.md) remain proposals, not new conformance requirements. An A2A remote task, OASF expertise domain or native execution component must not be treated as equivalent to a COBRA organizational task, governance domain or authorized agent without an explicit mapping.
+The [external standards catalog](../references/README.md) distinguishes organizational models, runtime specifications, metadata schemas, protocols and implementation guidance. The [comparative review](../references/comparison.md) identifies possible mappings and limitations. The [tracker](../references/improvement-candidates.md) distinguishes optional reference implementations from open proposals. An A2A remote task, OASF expertise domain or native execution component must not be treated as equivalent to a COBRA organizational task, governance domain or authorized agent without an explicit mapping.
 
 ## External references
 

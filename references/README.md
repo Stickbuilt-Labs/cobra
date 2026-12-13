@@ -42,6 +42,10 @@ Useful for implementation design, but not equivalent to a harness-neutral organi
 
 Continue to use existing interoperable formats where they fit. Do not automatically implement every listed protocol or replace working native integrations. Review actual supported versions, schemas, permissions and test evidence before claiming compatibility.
 
+## A2A follow-up
+
+On December 13, 2026 the [handoff example](../resources/a2a/README.md) used the [v1.0.1 specification](https://a2a-protocol.org/v1.0.1/specification/) and [tagged protocol definition](https://github.com/a2aproject/A2A/blob/v1.0.1/specification/a2a.proto) for SendMessage and GetTask. The [mapping](../conventions/a2a.md) preserves the distinction between remote execution and local acceptance. The example exercises operation bodies offline. Live bindings and public discovery remain separate work.
+
 ## Maintaining the catalog
 
 Record the source, date reviewed, relevant version, exact scope, terminology differences and proposed COBRA impact. Prefer authoritative specifications and primary project documentation; distinguish literature, standards, protocols, libraries and products. Track proposed changes separately from adopted conventions. For the existing normative mappings see [industry interoperability](../conventions/interoperability.md).

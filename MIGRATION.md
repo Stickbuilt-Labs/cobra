@@ -22,6 +22,12 @@ Existing Markdown charters and policies remain authoritative. To adopt [structur
 
 On changes or rollback, invalidate affected decisions and recheck current authority before resuming work. Preserve pending obligations and their evidence. If rules diverge, stop the affected action until an authorized reviewer resolves the difference. Never restore expired grants or replay completed actions.
 
+## Optional A2A handoffs
+
+Existing handoffs can continue unchanged. To pilot the [A2A mapping](conventions/a2a.md), select one approved pair and a synthetic assignment. Record existing identifiers, return paths, read and write permissions, output locations and recovery owners. Agree on peer identity, binding version, data projection and status handling. Run the [handoff checks](conventions/conformance.md#optional-a2a-handoffs) before enabling a live path.
+
+For cutover or rollback, stop new dispatches on the outgoing route. Reconcile outstanding attempts by their original IDs before changing ownership. Keep receipts and unresolved effects. Never send the same assignment through both routes to see which finishes first.
+
 ## Existing installations
 
 1. Review the adopted revision and proposed upstream changes. Preserve all local charter, policy, permissions, work records and consent decisions.

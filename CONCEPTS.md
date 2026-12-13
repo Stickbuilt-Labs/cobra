@@ -78,6 +78,9 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Work record | The authoritative record of organizational goals, tasks, ownership, status and outcomes; preferably external to the workspace and harness. |
 | Activity log | A chronological record of actions and events; not itself a task tracker unless explicitly structured as the authoritative work record. |
 | Handoff | Explicit transfer of responsibility or bounded delegation with scope, constraints and expected outcome. |
+| Execution assignment | A bounded delegation linked to a canonical task, its owning domain and a return path. |
+| Remote task | An execution record maintained by another service, identified within that service and linked to an assignment. See the optional [A2A mapping](conventions/a2a.md). |
+| Execution receipt | Attributed evidence or a blocker returned to the coordinator for review. Goal acceptance is recorded separately. |
 | Routine | A recurring or event-triggered workflow. |
 | Approval | Authorization by an empowered human for a specific action or explicitly bounded class of actions. |
 

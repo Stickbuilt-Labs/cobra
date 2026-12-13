@@ -85,3 +85,19 @@ Apply these checks only to the declared [structured governance](structured-gover
 Use [dialogue acceptance](../resources/templates/dialogue-acceptance.md) for the organizational pair and applicable execution checks. The kit exercises selected scenarios. Check the remaining requirements against the actual deployment. An implementation should supply test evidence, limitations and an enforcement mapping. A manual-only implementation should explicitly describe which actions remain human-gated.
 
 For individual agent construction use the [agent acceptance receipt](../resources/templates/agent-acceptance.md). The [verification roadmap](../verification/README.md) describes a proposed future assessment program; no credential is currently issued.
+
+## Optional A2A handoffs
+
+Apply these checks only when claiming the [A2A mapping](a2a.md). Run the [synthetic exchange](../resources/a2a/README.md) first. For a pilot, the responsible human should approve a bounded test with two isolated implementations. Record both harness versions, binding, tenant scope, test identities, revisions, expected effects and independently observed records.
+
+| Scenario | Evidence to require |
+| --- | --- |
+| Start and continue a delegated task | One canonical record, a distinct remote task, matched context and new message ID. Show that the Primary remains available. |
+| Change peer, payload, approval or governance on either side | Show the affected operation stops before data release or execution. A message claiming approval has no effect. |
+| Interrupt for input or access | The named owner handles the request within scope. No credentials pass through the dialogue. Resume only after an authorized check. |
+| Lose a reply, restart or receive a late event | One effect, preserved budget and verified reconciliation. If the outcome is unknown, retain a blocker without blind replay. |
+| Receive rejection, failure, cancellation or a direct message | Preserve the outcome and unresolved effects. No implied task closure or goal acceptance. |
+| Substitute, remove or corrupt an artifact | Block Review until the expected version is retrievable and verified. Check procedural duties separately. |
+| Receive a correct result | The independent reviewer receives evidence. Demonstrate that task closure and goal acceptance require their own authority and records. |
+
+Relate observations to [E-01 through E-06](../implementations/profiles.md), [dialogue checks](../resources/templates/dialogue-acceptance.md) and [recovery checks](../resources/templates/recovery-receipt.md) where applicable. Disclose untested paths. The offline example cannot establish those controls in a deployment.
