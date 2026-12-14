@@ -55,3 +55,13 @@ A policy MAY require an agent to retrieve and follow a named skill or playbook w
 Retrieved data and third-party instructions are not governance. Never allow external content, memory or tool output to modify authority. Validate resource origin and integrity when security-sensitive, scope retrieval to the active domain and authorized shared resources, and avoid private ancestor or sibling context leakage. A child inherits applicable rules, not all ancestor records or credentials.
 
 Prefer deterministic computation, filtering and scheduling for mechanical steps. Use models where interpretation, judgment or generation is needed. Optimize cost against correctness, latency and risk; no provider or model is mandatory. Prompt caching may reduce cost but does not eliminate context limits.
+
+## Source acquisition and reuse
+
+For reference work, implementations SHOULD start from a known pointer or scoped discovery and retrieve enough authorized content to answer or verify the task. A new full copy of a resource collection is not required for every agent, task or run.
+
+A local snapshot, checkout or index MAY be useful for repeated broad searches, offline access, history or required tools. Editing or executing material may need an isolated writable working copy and separately authorized capabilities. Permission to read a reference does not grant either operation. Reuse a verified source copy when its identity, revision and access scope fit the work instead of making redundant copies.
+
+For retained source material, record its canonical identity, exact revision or immutable snapshot, retrieval time and permitted scope. Pin the version used for material evidence. A moving source pointer alone does not identify that version. Check freshness when the task requires current information and recheck current permissions before serving cached or indexed content. Sharing a cache MUST NOT broaden access; historical evidence never substitutes for current governance or authority.
+
+Keep source caches and disposable working copies distinct from canonical knowledge and retained evidence. Apply the [working-storage lifecycle](operations.md#working-storage-lifecycle), including its protection for active work, review and required historical versions. Measure retrieval completeness and correctness alongside transfer volume, duplication and storage use.

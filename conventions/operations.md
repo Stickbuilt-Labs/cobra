@@ -29,3 +29,19 @@ Implement [dialogue](dialogue.md) using durable state, meaningful event-driven c
 A standards or workflow change is not deployed merely because a file was edited. Review changes, update canonical sources, dependent skills, live instructions, runtime controls, affected routines and documentation. Validate compatibility, migrate records where necessary, notify affected owners and confirm deployment state. Use evidence for each applicable step. Preserve audit history; no release numbering system or archive directory is mandated.
 
 Periodically audit access, governance drift, abandoned work, failed routines, duplication and resource cost. Frequency, reviewer roles and reporting channels belong in local policy or implementation guidance.
+
+## Working-storage lifecycle
+
+Implementations SHOULD manage [working storage](architecture.md#three-storage-layers) under a bounded retention and cleanup procedure. Identify the owner or shared scope, purpose, related work, release condition and resource budget. Use existing harness metadata and work records where possible.
+
+Consider cleanup when work changes state, retention conditions expire or resource limits approach. Routine classification, accounting and removal SHOULD use deterministic procedures where sufficient. Acceptance can make resources eligible for review; it does not prove that every associated file is disposable.
+
+Before removal:
+
+1. Verify that required deliverables, checkpoints and evidence are durably stored outside the material scheduled for removal at the recorded revisions and retrievable by their intended recipients. A commit retained only in a disposable workspace or an incomplete upload is insufficient. Verify persistence and [recoverability](recoverability.md) under the declared profile; this does not mandate a cloud service.
+2. Preserve active leases or equivalent in-use markers, unresolved review or retention holds, user pins, unshared changes and resources still referenced by other active work. Age or an expired marker alone does not prove a worker has stopped; reconcile or fence uncertain workers before removal. Recheck eligibility at removal time and coordinate with users of shared resources so a new consumer never receives partially removed content.
+3. Treat a cache as rebuildable only when an authorized retrieval or reconstruction path is known. Preserve the minimum source evidence needed for later verification under its own retention policy before removing the only retained copy. A live URL or revision identifier alone does not guarantee that the source will remain available.
+4. Restrict removal to identified managed resources within the approved procedure. Canonical records, unrelated user files and required evidence MUST NOT be deleted as incidental housekeeping. If protected resources prevent meeting a budget, pause further growth or report the specific constraint.
+5. For failed or cancelled work, retain bounded diagnostics and the evidence needed to reconcile unresolved actions. Apply explicit retention conditions to remaining scratch rather than keeping all failed work indefinitely.
+
+Record material cleanup outcomes, held resources and failures through existing operational records. Verify removal before reporting space reclaimed. A cleanup failure must remain visible; it does not imply that accepted work must be executed again. Retention periods, quotas and reclamation mechanisms belong in local policy or implementation guidance.
