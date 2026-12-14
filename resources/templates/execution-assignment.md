@@ -21,3 +21,5 @@ This packet attaches a worker to an existing COBRA domain for a bounded assignme
 ## Execution
 
 Verify the packet and scope. Ask the coordinating participant if rules, revisions or permissions are unclear; do not invent authority. Load only relevant resources, delegate within approved bounds and keep attribution. Report blockers and changed assumptions. Return an [execution receipt](execution-receipt.md) with actual results and limitations. Do not mark the goal complete merely because the job ends.
+
+For the optional [A2A mapping](../../conventions/a2a.md), record the approved peer, interface, tenant if applicable, mapping version, input revision and outbound message ID before dispatch. Link the server’s task and context IDs when received. Keep the local task ID unchanged.

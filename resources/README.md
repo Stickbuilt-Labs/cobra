@@ -21,6 +21,7 @@ A domain may reference a knowledge base, playbook, skill, template or resource c
 
 - [Cross-harness execution assignment](templates/execution-assignment.md)
 - [Cross-harness execution receipt](templates/execution-receipt.md)
+- [Optional A2A handoff example and tests](a2a/README.md)
 
 ## Agent construction
 

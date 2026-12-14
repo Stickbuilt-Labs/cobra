@@ -1,2 +1,2 @@
-# Only the structured governance reference examples use this dependency.
+# Used by the governance examples and the separate optional A2A schema check.
 jsonschema==4.26.0

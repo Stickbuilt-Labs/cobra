@@ -10,4 +10,6 @@ Use stable task and artifact identifiers, agreed status mappings, ownership, evi
 
 Shared organizational assignments SHOULD link to scoped [dialogues](dialogue.md) with an accountable coordinating participant and return path. Neither a peer message nor a remote task status proves local acceptance.
 
+For participants using Agent2Agent, the [optional A2A mapping](a2a.md) covers scoped assignments, interruptions, evidence and reconciliation.
+
 A future [COBRA verification credential](../verification/README.md) may attest to a declared scope and tested capabilities. It does not authenticate a copied badge, replace an authorized collaboration agreement or grant access. Until such a service is implemented, request appropriate evidence directly and disclose limitations.
