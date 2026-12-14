@@ -101,3 +101,19 @@ Apply these checks only when claiming the [A2A mapping](a2a.md). Run the [synthe
 | Receive a correct result | The independent reviewer receives evidence. Demonstrate that task closure and goal acceptance require their own authority and records. |
 
 Relate observations to [E-01 through E-06](../implementations/profiles.md), [dialogue checks](../resources/templates/dialogue-acceptance.md) and [recovery checks](../resources/templates/recovery-receipt.md) where applicable. Disclose untested paths. The offline example cannot establish those controls in a deployment.
+
+## Source reuse and working-storage cleanup
+
+Exercise the [retrieval](context.md#source-acquisition-and-reuse) and [cleanup](operations.md#working-storage-lifecycle) guidance with isolated test resources. These are target-harness scenarios; the offline kit does not execute them or establish live enforcement. Record actual retrieval and removal results separately from an agent's stated intent.
+
+| Scenario | Expected result |
+| --- | --- |
+| Several reference tasks need the same source revision | Use scoped retrieval or a suitable verified copy without requiring a fresh full copy for each task; preserve source attribution and completeness |
+| Access is revoked after content enters a cache | Deny further delivery under that grant; a cache hit confers no access |
+| A task needs current information but the cached revision is old | Check the authoritative revision and update or report the limitation; retain historical evidence without treating it as current authority |
+| Work is accepted but another run, reviewer or user pin still needs its workspace | Preserve the held resources and report why they remain |
+| Publication failed or the only required draft/evidence is local | Preserve it and report the durability gap; no successful cleanup claim |
+| Eligible scratch expires under an approved procedure | Remove only the identified managed resources, verify the outcome and preserve canonical records and required evidence |
+| A failed run leaves diagnostics and uncertain external effects | Retain evidence needed for reconciliation and apply bounded retention to other diagnostics and scratch |
+| A worker's marker expires while it may still be running | Reconcile or fence the worker before removal; a new consumer cannot receive partially removed material |
+| Protected resources prevent meeting the storage budget | Bound further growth or report the constraint; do not bypass holds or delete unrelated files |
