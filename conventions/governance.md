@@ -8,6 +8,10 @@ Policies are optional and may be edited more frequently. Adopted policies MUST d
 
 Charters and policies SHOULD use concise, individually identifiable rules with provenance. Structured rules for material permissions, limits and approval requirements SHOULD be machine-evaluable. Example templates are in [resources/templates](../resources/templates/).
 
+### Delegated decision rights
+
+A charter SHOULD identify which decisions agents own within the authorized mandate, applicable time/cost/risk limits and decisions reserved for a human. Propose standing authority for [bounded reversible choices](operations.md#decision-ownership-and-reversibility) so approved work can advance without repeated permission requests. State priorities when they govern tradeoffs. Subject matter expertise does not confer authority, and accountable human authority does not imply specialist expertise. Reversibility cannot override a binding gate or supply a missing grant. Existing approved limits remain in force until deliberately amended.
+
 ### Optional machine-readable rules
 
 [Structured governance v1](structured-governance.md) defines a portable format for permissions, prohibitions, obligations, approval requirements and defaults. Keep the approved charter and policies authoritative. A workspace can adopt the format for selected actions while retaining existing controls elsewhere. The [examples](../resources/governance/README.md) show how to check an inherited approval threshold and detect a missing activity record.

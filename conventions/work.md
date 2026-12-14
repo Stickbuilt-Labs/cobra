@@ -79,6 +79,8 @@ The first four are active states. Implementations may map terminal states to nat
 
 Default closure requires human acceptance after the agent supplies evidence and moves the task to Review. A policy MAY delegate closure for defined low-risk work with verifiable criteria and an audit record. Approval for a task does not imply permission for gated external actions. Record partial completion and blockers truthfully. Reopen failed acceptance or invalid closure with a reason.
 
+Acceptance of the outcome is separate from choosing how to achieve it. A human closure requirement does not require human approval of each intermediate method; agents apply [decision ownership and reversibility](operations.md#decision-ownership-and-reversibility) within their delegated scope while preserving the final acceptance gate.
+
 ## Goals and domain coordination
 
 A goal is an authorized desired outcome with observable completion criteria. It is the recommended primary interface for directing sustained agentic work. A human may describe the outcome, constraints, known steps or milestones and what success looks like without specifying every task. The accountable human establishes or explicitly delegates authority to establish goals; agents MUST NOT independently redefine an approved objective. Preserve the original request and confirm material changes.
