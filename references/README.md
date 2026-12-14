@@ -46,6 +46,10 @@ Continue to use existing interoperable formats where they fit. Do not automatica
 
 On December 13, 2026 the [handoff example](../resources/a2a/README.md) used the [v1.0.1 specification](https://a2a-protocol.org/v1.0.1/specification/) and [tagged protocol definition](https://github.com/a2aproject/A2A/blob/v1.0.1/specification/a2a.proto) for SendMessage and GetTask. The [mapping](../conventions/a2a.md) preserves the distinction between remote execution and local acceptance. The example exercises operation bodies offline. Live bindings and public discovery remain separate work.
 
+## Agent manifest follow-up
+
+On December 14, 2026 the [manifest example](../resources/manifest/README.md) used [Oracle Agent Spec 26.3.1](https://oracle.github.io/agent-spec/26.3.1/agentspec/language_spec_26_3_1.html) and the pinned PyAgentSpec SDK for schema validation, loading and serialization. It retains COBRA’s organizational fields and reports external controls. Live runtime behavior remains untested. [Standard Agent Specification 0.2.0](https://standardagentspec.org/0.2.0/specification/agents/) remains another candidate for an explicit construction mapping.
+
 ## Maintaining the catalog
 
 Record the source, date reviewed, relevant version, exact scope, terminology differences and proposed COBRA impact. Prefer authoritative specifications and primary project documentation; distinguish literature, standards, protocols, libraries and products. Track proposed changes separately from adopted conventions. For the existing normative mappings see [industry interoperability](../conventions/interoperability.md).

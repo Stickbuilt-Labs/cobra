@@ -117,3 +117,19 @@ Exercise the [retrieval](context.md#source-acquisition-and-reuse) and [cleanup](
 | A failed run leaves diagnostics and uncertain external effects | Retain evidence needed for reconciliation and apply bounded retention to other diagnostics and scratch |
 | A worker's marker expires while it may still be running | Reconcile or fence the worker before removal; a new consumer cannot receive partially removed material |
 | Protected resources prevent meeting the storage budget | Bound further growth or report the constraint; do not bypass holds or delete unrelated files |
+
+## Optional agent manifest validation
+
+Apply these checks when claiming the [validated manifest format](agent-manifests.md) or its runtime mapping. The [offline examples](../resources/manifest/README.md) exercise declarations and configuration conversion.
+
+| Scenario | Expected evidence |
+| --- | --- |
+| Proposed draft has pending references | Shape validation passes while pending construction information remains visible. No activation follows. |
+| Unknown version, field or conflicting domain assignment | Explicit rejection with the source record preserved for review. |
+| Declared active agent lacks configuration or acceptance references | The completeness check fails. Supplying a reference still needs independent evidence verification. |
+| Another capability is requested or a permission reference is invented | Native tool access stays unchanged. The mapping checks the independently reviewed scope. |
+| Instructions, model, roles, routines or native configuration change | Reconcile the changed fields with current governance, approval and applicable acceptance evidence. The old export report cannot validate edited output. |
+| Manifest and definition move to another harness | Preserve identity, canonical work references and the original reference base. Retrieve and verify the applicable records within authorized scope. |
+| External configuration loads successfully | Record configuration compatibility separately from observed behavior, runtime permissions and activation. |
+
+For an authorized pilot, test a representative harmless assignment on the target. Verify actual denied and allowed operations, bounded execution, evidence return and independent review. Record the model, harness, adapter, source revisions and losses. Apply [A-01 through A-10](../resources/templates/agent-acceptance.md) where relevant. An offline parser check cannot satisfy the whole receipt.

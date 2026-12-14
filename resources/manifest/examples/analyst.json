@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "agent_id": "sample-analyst",
+  "display_name": "Sample analyst",
+  "lifecycle_state": "configured",
+  "persistence": "persistent",
+  "archetype_ref": "https://github.com/Stickbuilt-Labs/cobra/blob/d7f1de0d628222386347cd45a4eac2241707c80d/archetypes/analyst/README.md",
+  "template_ref": "example://templates/analyst@1",
+  "workspace_ref": "example-workspace",
+  "domain_assignments": [
+    {
+      "domain_id": "example-inventory",
+      "roles": [
+        "Analyst"
+      ],
+      "governance_refs": [
+        "example://charters/inventory@1"
+      ],
+      "governance_revision": "inventory@1"
+    }
+  ],
+  "accountable_authority_ref": "example://people/owner",
+  "escalation_ref": "example://agents/primary",
+  "requested_capability_packages": [
+    "example://packages/research@1",
+    "example://packages/verification@1"
+  ],
+  "approved_capability_refs": [
+    "example://capabilities/analyze-provided-observations@1"
+  ],
+  "approved_permission_refs": [
+    "example://grants/analyze-provided-observations@1"
+  ],
+  "native_configuration_ref": "example://configs/analyst@1",
+  "configuration_revision": "analyst@1",
+  "model_preferences": {
+    "binding_ref": "example://models/analyst@1"
+  },
+  "budget_ref": "example://budgets/analyst@1",
+  "routine_refs": [],
+  "work_record_ref": "example://work/inventory",
+  "knowledge_resource_refs": [
+    "example://knowledge/inventory"
+  ],
+  "approval_ref": "example://decisions/export-analyst@1",
+  "acceptance_receipt_ref": null,
+  "limitations": [
+    "Synthetic configuration only. No agent is activated."
+  ]
+}

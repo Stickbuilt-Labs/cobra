@@ -36,7 +36,7 @@ The optional [A2A mapping](a2a.md) links a COBRA assignment to a remote task and
 
 A COBRA agent manifest declares organizational semantics and authorized construction intent. It is not an executable runtime definition. Map it to a native harness or an existing portable specification when supported; retain native semantics and disclose gaps. See [construction](construction.md).
 
-- [Open Agent Specification](https://oracle.github.io/agent-spec/): candidate mapping for portable agent and workflow definitions; mapping is proposed, not implemented.
+- [Open Agent Specification](https://oracle.github.io/agent-spec/) supports portable agent and workflow definitions. The optional [manifest mapping](agent-manifests.md) checks a synthetic Analyst against the 26.3.1 schema and SDK. Execution and enforcement require a live pilot.
 - [Agent Skills](https://agentskills.io/specification): existing portable skill packaging; do not redefine it.
 
 ## Further research and proposed mappings
