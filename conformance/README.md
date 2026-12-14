@@ -96,3 +96,7 @@ Run `python -B -m unittest discover -s conformance -v` to check the runner itsel
 ## Optional cross-harness exercise
 
 The [A2A handoff tests](../resources/a2a/README.md) run separately with Python and Node.js. They cover a synthetic assignment, interruptions, artifact checks and lost replies. They leave the v1 catalog, scenario counts and worksheet results unchanged.
+
+## Optional manifest exercise
+
+The [manifest validator and export example](../resources/manifest/README.md) check the declared record and a pinned external Agent Spec definition. The basic validator uses JSON Schema. The export tests additionally use PyAgentSpec 26.3.1. These commands leave the v1 catalogs and harness assessment results unchanged.

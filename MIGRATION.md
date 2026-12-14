@@ -28,6 +28,12 @@ Existing handoffs can continue unchanged. To pilot the [A2A mapping](conventions
 
 For cutover or rollback, stop new dispatches on the outgoing route. Reconcile outstanding attempts by their original IDs before changing ownership. Keep receipts and unresolved effects. Never send the same assignment through both routes to see which finishes first.
 
+## Optional validated agent manifests
+
+The original manifest template used schema version 1 as an illustrative shape. The optional [validated v1 format](conventions/agent-manifests.md) now defines explicit fields and lifecycle checks. Compare an existing record with the schema before claiming that format. Preserve its identity, authority, work references, native settings and any local fields pending a reviewed migration. Explicit nulls can represent inapplicable or pending optional selections.
+
+Use the [comparison command](resources/manifest/README.md) and existing governance to decide which changes need review. A valid shape alone cannot verify approvals or acceptance. Keep the original configuration and rollback path while testing a runtime export. Retain the source record, reference base and unresolved controls with the generated definition. Adoption introduces no automatic runtime activation.
+
 ## Existing installations
 
 1. Review the adopted revision and proposed upstream changes. Preserve all local charter, policy, permissions, work records and consent decisions.

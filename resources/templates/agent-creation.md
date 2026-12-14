@@ -13,3 +13,5 @@ For an organizational domain, assign distinct Primary and Secondary instances an
 7. Review material changes and retirement under the [lifecycle convention](../../conventions/agent-lifecycle.md).
 
 Use read-only discovery when migrating existing agents. Do not overwrite approved prompts or erase identity, records or stronger restrictions. Do not create a second domain or root just to instantiate a worker.
+
+For the optional [validated v1 format](../../conventions/agent-manifests.md), run the manifest checks and compare material changes before preparing the native mapping. Keep the source record, reference base and unresolved destination controls with any exported definition.

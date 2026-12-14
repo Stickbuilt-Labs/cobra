@@ -43,6 +43,10 @@ Document only what is relevant and supported:
 
 Prefer references to authoritative documents over duplicated charter text or wholesale context injection. Portable templates SHOULD be free of personal data, private endpoints and credentials. Use existing standards such as Agent Skills and supported native agent definitions where useful. An organizational manifest MAY map to a portable runtime specification, but COBRA does not replace it.
 
+## Optional manifest validation
+
+[Validated manifests v1](agent-manifests.md) provides a schema and local checks for the existing template. It distinguishes an incomplete draft from a contradictory lifecycle declaration. The [worked example](../resources/manifest/README.md) preserves the source record alongside an Agent Spec definition and reports controls the receiving harness still needs. Validation does not resolve authority or activate an agent.
+
 ## Reuse and change
 
 Use a [lifecycle record](agent-lifecycle.md) for approval, activation, changes, suspension and retirement. A template update is a proposal, not a remote change to deployed agents. Re-review changed access and instructions; re-run affected acceptance tests. Preserve canonical work and knowledge records across replacement or retirement.

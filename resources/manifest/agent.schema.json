@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "COBRA persistent agent manifest v1",
+  "description": "A declaration of organizational configuration. Validation cannot establish authority or verify evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "agent_id", "display_name", "lifecycle_state", "persistence",
+    "archetype_ref", "template_ref", "workspace_ref", "domain_assignments",
+    "accountable_authority_ref", "escalation_ref", "requested_capability_packages",
+    "approved_capability_refs", "approved_permission_refs", "native_configuration_ref",
+    "configuration_revision", "model_preferences", "budget_ref", "routine_refs",
+    "work_record_ref", "knowledge_resource_refs", "approval_ref", "acceptance_receipt_ref",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": { "$ref": "#/$defs/reference" },
+    "schema_version": { "type": "integer", "const": 1 },
+    "agent_id": { "$ref": "#/$defs/reference" },
+    "display_name": { "$ref": "#/$defs/reference" },
+    "lifecycle_state": {
+      "enum": ["proposed", "configured", "verified", "active", "suspended", "retired"]
+    },
+    "persistence": { "const": "persistent" },
+    "archetype_ref": { "$ref": "#/$defs/nullableReference" },
+    "template_ref": { "$ref": "#/$defs/nullableReference" },
+    "workspace_ref": { "$ref": "#/$defs/reference" },
+    "domain_assignments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/domainAssignment" }
+    },
+    "accountable_authority_ref": { "$ref": "#/$defs/nullableReference" },
+    "escalation_ref": { "$ref": "#/$defs/nullableReference" },
+    "requested_capability_packages": { "$ref": "#/$defs/references" },
+    "approved_capability_refs": { "$ref": "#/$defs/references" },
+    "approved_permission_refs": { "$ref": "#/$defs/references" },
+    "native_configuration_ref": { "$ref": "#/$defs/nullableReference" },
+    "configuration_revision": { "$ref": "#/$defs/nullableReference" },
+    "model_preferences": {
+      "type": "object",
+      "description": "Opaque harness preferences. Keys have no portable enforcement meaning. Keep credentials outside this record."
+    },
+    "budget_ref": { "$ref": "#/$defs/nullableReference" },
+    "routine_refs": { "$ref": "#/$defs/references" },
+    "work_record_ref": { "$ref": "#/$defs/nullableReference" },
+    "knowledge_resource_refs": { "$ref": "#/$defs/references" },
+    "approval_ref": { "$ref": "#/$defs/nullableReference" },
+    "acceptance_receipt_ref": { "$ref": "#/$defs/nullableReference" },
+    "limitations": { "$ref": "#/$defs/references" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["lifecycle_state"],
+        "properties": { "lifecycle_state": { "enum": ["configured", "verified", "active"] } }
+      },
+      "then": {
+        "properties": {
+          "accountable_authority_ref": { "$ref": "#/$defs/reference" },
+          "escalation_ref": { "$ref": "#/$defs/reference" },
+          "native_configuration_ref": { "$ref": "#/$defs/reference" },
+          "configuration_revision": { "$ref": "#/$defs/reference" },
+          "approval_ref": { "$ref": "#/$defs/reference" },
+          "domain_assignments": {
+            "items": {
+              "properties": { "governance_revision": { "$ref": "#/$defs/reference" } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["lifecycle_state"],
+        "properties": { "lifecycle_state": { "enum": ["verified", "active"] } }
+      },
+      "then": {
+        "properties": { "acceptance_receipt_ref": { "$ref": "#/$defs/reference" } }
+      }
+    }
+  ],
+  "$defs": {
+    "reference": { "type": "string", "pattern": "\\S" },
+    "nullableReference": { "type": ["string", "null"], "pattern": "\\S" },
+    "references": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reference" }
+    },
+    "domainAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain_id", "roles", "governance_refs", "governance_revision"],
+      "properties": {
+        "domain_id": { "$ref": "#/$defs/reference" },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/reference" }
+        },
+        "governance_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/reference" }
+        },
+        "governance_revision": { "$ref": "#/$defs/nullableReference" }
+      }
+    }
+  }
+}
