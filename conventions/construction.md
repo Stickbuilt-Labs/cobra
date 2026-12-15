@@ -47,6 +47,10 @@ Prefer references to authoritative documents over duplicated charter text or who
 
 [Validated manifests v1](agent-manifests.md) provides a schema and local checks for the existing template. It distinguishes an incomplete draft from a contradictory lifecycle declaration. The [worked example](../resources/manifest/README.md) preserves the source record alongside an Agent Spec definition and reports controls the receiving harness still needs. Validation does not resolve authority or activate an agent.
 
+## Optional versioned capability packages
+
+Use the [package review convention](capability-packages.md) when a selected executable capability needs provenance, dependency compatibility, native prerequisites and bounded execution checks. The [worked example](../resources/packages/README.md) verifies a reviewed native package before a deterministic assignment. It preserves the existing Agent Skills format and keeps package installation, authority and final acceptance separate.
+
 ## Reuse and change
 
 Use a [lifecycle record](agent-lifecycle.md) for approval, activation, changes, suspension and retirement. A template update is a proposal, not a remote change to deployed agents. Re-review changed access and instructions; re-run affected acceptance tests. Preserve canonical work and knowledge records across replacement or retirement.
