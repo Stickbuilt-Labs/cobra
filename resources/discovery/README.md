@@ -65,6 +65,19 @@ The [A2A v1.0.1 protocol source](https://github.com/a2aproject/A2A/blob/v1.0.1/s
 
 OASF's generated schema only types `schema_version` as a string, so the checker also requires `1.1.0`. The [record source](https://github.com/agntcy/oasf/blob/243e9dd1562529fdf59e3eb06db442d69330b14b/schema/objects/record.json) is pinned to source release `v1.1.3`. A changed schema download fails the hash check and needs a deliberate source review. An offline schema pass establishes payload compatibility, not an operational service or a live directory result.
 
+### Additional upstream validation
+
+The checked-in public examples were also checked with upstream validation tools, separately from the offline commands above.
+
+| Upstream check | Observed result |
+| --- | --- |
+| A2A Python SDK `1.4.1` with Protobuf `7.37.0` | Strict `ParseDict` into `lf.a2a.v1.AgentCard` and the SDK's required-field validator passed. Removing required `skills` was rejected. Validation ran with socket connections disabled. |
+| OASF official schema `1.1.0` validation service | HTTP 200 with zero errors and one warning: the recommended `modules` attribute is omitted from this minimal record. The service reported server `2.0.0` and API `0.6.0`. |
+
+The A2A check used the [official required-field validator at SDK tag v1.4.1](https://github.com/a2aproject/a2a-python/blob/30c76b0d25a1f49bdc548466ebcc42ab9f740c11/src/a2a/utils/proto_utils.py). This SDK compatibility check supplements the exact pinned protocol schema check; the SDK release number does not change the selected A2A protocol version.
+
+The separate OASF check submitted only `examples/oasf-record.json` by POST to `https://schema.oasf.outshift.com/api/1.1.0/validate/object/record?missing_recommended=true`, using the endpoint defined by the [official SDK validator](https://github.com/agntcy/oasf-sdk/blob/0d399bf53757cd2c89559d5fee7a2f11736f2f3b/pkg/validator/validation.go). That service treats zero errors as a valid record and reports missing recommended attributes separately. This was a validation request, not directory publication or registration. Neither upstream tool is a dependency of the local projector.
+
 ## Review and publication checks
 
 The [projector](project.py) checks the manifest, explicit capability bindings, public audience, review validity and hashes for both sources and both outputs. It rejects unknown descriptor fields, unsupported taxonomy pairs, duplicate skill IDs, unapproved capability bindings, stale sources and altered output. It detects known private identifiers and reference strings copied into public values. Other confidential free text still requires disclosure review; this check is not a universal secret detector.
