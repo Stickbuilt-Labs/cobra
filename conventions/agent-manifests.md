@@ -48,7 +48,7 @@ The official generated Agent schema checks fields before the official deserializ
 
 This demonstrates configuration compatibility. Model behavior, runtime access controls, reliable continuation and organizational acceptance require deployment evidence. The Agent Spec flag `human_in_the_loop` allows requests for user input. Its presence provides no evidence of COBRA approval enforcement.
 
-[Standard Agent Specification 0.2.0](https://standardagentspec.org/0.2.0/specification/agents/) offers another construction format with explicit conversation sides and executable components. Its conversation sides require their own mapping to organizational roles. This first example uses Oracle’s format. Packaging and capability discovery remain separate [improvements](../references/improvement-candidates.md).
+[Standard Agent Specification 0.2.0](https://standardagentspec.org/0.2.0/specification/agents/) offers another construction format with explicit conversation sides and executable components. Its conversation sides require their own mapping to organizational roles. This first example uses Oracle’s format. The optional [discovery projection](agent-discovery.md) prepares reviewed public descriptions separately from this private export bundle. Capability packaging remains a separate [improvement](../references/improvement-candidates.md).
 
 ## Changes and adoption
 

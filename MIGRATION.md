@@ -34,6 +34,14 @@ The original manifest template used schema version 1 as an illustrative shape. T
 
 Use the [comparison command](resources/manifest/README.md) and existing governance to decide which changes need review. A valid shape alone cannot verify approvals or acceptance. Keep the original configuration and rollback path while testing a runtime export. Retain the source record, reference base and unresolved controls with the generated definition. Adoption introduces no automatic runtime activation.
 
+## Optional agent capability discovery
+
+The [discovery projection](conventions/agent-discovery.md) is optional. Preserve existing manifests, private identifiers, permissions and discovery routes. Start with one synthetic agent and select public descriptions separately from the organizational record. Map advertised skills to approved capabilities; leave requested packages out of the public projection.
+
+Pin the external schema and taxonomy, review the exact outgoing fields and record the intended audience and validity period. Local preparation can leave publication unrequested. For release, obtain a separate decision covering the exact output and destination. Run the [offline example](resources/discovery/README.md) and [discovery checks](conventions/conformance.md#optional-agent-capability-discovery) before preparing a live publication path. Local generation does not publish a card, register an agent or activate a service.
+
+For an authorized rollout, verify the destination's actual disclosure controls and record the published revision. Recheck current authority before changes or rollback. An earlier record or approval cannot restore revoked capability scope. Withdraw or replace stale advertisements through the approved route and account for cached copies; retain private review evidence separately.
+
 ## Existing installations
 
 1. Review the adopted revision and proposed upstream changes. Preserve all local charter, policy, permissions, work records and consent decisions.

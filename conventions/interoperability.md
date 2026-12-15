@@ -39,6 +39,12 @@ A COBRA agent manifest declares organizational semantics and authorized construc
 - [Open Agent Specification](https://oracle.github.io/agent-spec/) supports portable agent and workflow definitions. The optional [manifest mapping](agent-manifests.md) checks a synthetic Analyst against the 26.3.1 schema and SDK. Execution and enforcement require a live pilot.
 - [Agent Skills](https://agentskills.io/specification): existing portable skill packaging; do not redefine it.
 
+## Agent discovery interoperability
+
+The optional [discovery projection](agent-discovery.md) maps reviewed public descriptors to an A2A Agent Card and an OASF record. It keeps private manifests and review evidence outside the public output. Advertised capabilities do not grant access or authorize a handoff.
+
+An OASF skill describes an ability; an Agent Skills package distributes instructions and supporting files. An OASF domain classifies expertise; a COBRA domain establishes an organizational boundary. Map these meanings explicitly and pin the external schema and taxonomy. See the [synthetic example](../resources/discovery/README.md) for its supported subset and validation limits.
+
 ## Further research and proposed mappings
 
 The [external standards catalog](../references/README.md) distinguishes organizational models, runtime specifications, metadata schemas, protocols and implementation guidance. The [comparative review](../references/comparison.md) identifies possible mappings and limitations. The [tracker](../references/improvement-candidates.md) distinguishes optional reference implementations from open proposals. An A2A remote task, OASF expertise domain or native execution component must not be treated as equivalent to a COBRA organizational task, governance domain or authorized agent without an explicit mapping.

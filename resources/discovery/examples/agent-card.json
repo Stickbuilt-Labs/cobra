@@ -1,0 +1,46 @@
+{
+  "name": "Example observation analyst",
+  "description": "Synthetic offline example that summarizes supplied inventory observations. No live service is deployed.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.example.invalid/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "securitySchemes": {
+    "bearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "bearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "summarize-observations",
+      "name": "Summarize supplied observations",
+      "description": "Summarizes provided inventory observations without retrieving other records or changing inventory.",
+      "tags": [
+        "analysis",
+        "summary"
+      ]
+    }
+  ]
+}
