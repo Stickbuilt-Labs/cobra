@@ -10,6 +10,7 @@ Ask only questions needed to establish a valid charter. Start with the first fou
 | Secondary agent | For organizational adoption, which distinct agent can coordinate delivery independently? May we propose provisioning one if needed? |
 | Dialogue | What budget, checkpoints, escalation and approval boundaries apply to delegated work? Confirm event-driven continuation and independent review. |
 | Authority | What can the agent do without asking? Which actions always require approval (sending messages, spending money, changing access, publishing, deleting or production changes)? |
+| Decision ownership | Proposed default: agents choose and verify bounded reversible approaches within approved goals and limits. Which decisions do you want reserved for you, and what priorities or time/cost/risk limits should guide the rest? Reuse answers already supplied; do not require the human to choose technical methods. |
 | Scope and data | Which information or accounts may the agent access, and what must remain private or excluded? |
 | Records | Where should work and lasting knowledge live? If the computer disappeared, how could an authorized replacement recover access and progress? |
 | Organization | Are there existing companies, projects or teams that need distinct domains? Start with root only if unsure. |

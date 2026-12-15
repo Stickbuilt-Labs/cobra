@@ -43,6 +43,14 @@ The Primary MUST remain independently reachable and schedulable while the Second
 
 Every substantive dialogue MUST include review by an authorized participant other than the executor or a suitable independently controlled deterministic verifier; use human review where required. Check deliverables against Definition of Done and relevant procedural obligations, such as required logging, approvals and evidence. Use deterministic checks for mechanical rules. Higher-risk work SHOULD use independent review proportionate to risk. A model's self-report alone is insufficient.
 
+### Decision review
+
+Apply [decision ownership and reversibility](operations.md#decision-ownership-and-reversibility) within existing assignments. The executor owns routine choices delegated to it. For material choices, the reviewer challenges evidence, constraints, likely effects and the recovery path. Use the existing dialogue and normal checkpoints rather than requiring a separate approval exchange for every small decision.
+
+When participants disagree, use bounded investigation or a safe authorized test where useful. The accountable decision owner, normally the Primary for unresolved domain choices, decides among acceptable options within its authority; unanimity is not required. Escalate unresolved authority, material risk or human-owned tradeoffs with a recommendation. Do not send ordinary specialist disagreements to the human merely to break a tie. Agreement between agents cannot substitute for evidence or override an approval gate.
+
+### Authority during continuation
+
 The dialogue scheduler does not grant access or override a charter. Resolve effective governance on each resumed action, preserve constraints in child assignments and record provenance. Do not activate timers or incur spending without approved scope. Optional COBRA Feedback remains a separate zero-token collector, not a dialogue inference loop.
 
 ### When a rule creates an obligation

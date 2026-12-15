@@ -63,7 +63,7 @@ The agent guides the setup. You approve your charter and any changes to permissi
 | [Context and resources](conventions/context.md) | Progressive disclosure, scoped retrieval and token efficiency |
 | [Workspace recoverability](conventions/recoverability.md) | Durable checkpoints, safe resumption and a [recovery drill](resources/recovery/README.md) |
 | [Work management](conventions/work.md) | Goals, tasks, steps and execution |
-| [Operations](conventions/operations.md) | Approvals, verification, logging and routines |
+| [Operations](conventions/operations.md) | Reversible decision ownership, approvals, verification, logging and routines |
 | [Collaboration](conventions/collaboration.md) | Independent workspaces and shared work |
 | [Interoperability](conventions/interoperability.md) | Existing industry formats and terminology |
 | [Cross-harness handoffs with A2A](conventions/a2a.md) | Optional mapping and an [offline exchange](resources/a2a/README.md) that recovers a lost reply without repeating work |

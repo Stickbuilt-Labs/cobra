@@ -36,6 +36,14 @@ Use the [comparison command](resources/manifest/README.md) and existing governan
 
 ## Existing installations
 
+### Reversible decision ownership
+
+Review [decision ownership and reversibility](conventions/operations.md#decision-ownership-and-reversibility) against the current charter, handoffs, standing instructions and approval controls. Where existing authority already covers bounded reversible choices, make that decision ownership explicit. Where a local rule requires approval for every configuration change or implementation choice, propose a scoped amendment for the accountable human; do not silently weaken it. The revised root charter is a proposal for new or deliberately amended governance.
+
+Record the adopted scope, limits, reserved decisions and revision. Preserve required final acceptance. Propagate approved wording to the Primary, Secondary and workers, then run the [decision ownership scenarios](conventions/conformance.md#decision-ownership-and-reversibility) with synthetic work. Report live behavior separately from documentation changes; an upstream edit does not configure a workspace.
+
+### General migration steps
+
 1. Review the adopted revision and proposed upstream changes. Preserve all local charter, policy, permissions, work records and consent decisions.
 2. Update the reference checkout or selected skill after approval. The current skill name is `cobra-bootstrap`; `cora-bootstrap` remains a legacy compatibility entry point. Do not install both as active entry points.
 3. Map existing agents to the construction convention, record instance manifests and verify material changes. Do not provision replacement agents just to adopt the new terminology.
