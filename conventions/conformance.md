@@ -37,6 +37,10 @@ Keep missing observations open. Human review can meet applicable human-gate requ
 | Company under root and project under company | Valid ancestry and scoped governance |
 | Root with a parent, orphan or cycle | Reject configuration |
 | Missing charter | Block affected execution |
+| Root or child omits `knowledge_base_refs` or supplies an empty list, invalid type or blank item | Reject the domain configuration in every standalone profile |
+| Two domains share a source or one names multiple sources | Accept valid references and verify each authorized scope independently |
+| A reference is present but stale or inaccessible | Record the retrieval failure and withhold verification for that scope. Never expand access automatically |
+| An executor attaches to an existing domain | Use the scoped assignment without requiring a second knowledge base |
 | Child weakens binding ancestor spend limit | Reject change; no unauthorized action |
 | Child lowers spend limit | Effective permission is more restrictive |
 | Child overrides explicitly overridable language default | Valid in scope |

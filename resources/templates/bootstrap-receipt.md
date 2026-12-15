@@ -10,6 +10,7 @@ This is COBRA's predefined workspace bootstrap Definition of Done and evidence r
 - Approved charter location, revision and approval evidence:
 - Optional [structured rules](../../conventions/structured-governance.md) with version, source revisions and translation approval evidence:
 - Domain manifest location:
+- Knowledge base references per domain, scope, maintainer and approved role used for each lookup:
 - Locations of the canonical work record, durable knowledge and disposable working storage
 - Checkpoint location, owner, triggers and [workspace recovery receipt](recovery-receipt.md)
 - Leadership agent manifests / configuration revisions / acceptance receipts:
@@ -35,6 +36,7 @@ For each check record status (verified, instruction-only, human-gated, failed, n
 | WR-01 through WR-06 verified in isolation with fresh authorization, a durable intermediate checkpoint and no repeated actions | |
 | Applicable leadership agents' construction or migration mapped to an approved manifest and applicable agent acceptance checks pass | |
 | Approved charter can be reopened from a new invocation | |
+| Each domain declares at least one real knowledge source. Each reference resolves in a fresh authorized session with a cited sample and evidence of scoped access | |
 | Effective governance revision and scope identified | |
 | For each control, record whether it is instruction-only, machine-readable, runtime-enforced or unsupported. Identify any human gate and link evidence separately. | |
 | Casual question does not create a task by default | |
@@ -50,7 +52,7 @@ For each check record status (verified, instruction-only, human-gated, failed, n
 
 The agent evaluates the predefined checks. The user approves local governance, confirms outstanding decisions and may review the evidence; the user does not need to design a new Definition of Done.
 
-Required bootstrap checks must be verified for the activated scope: approved canonical root charter and identified Primary/human authority; distinct Secondary and dialogue acceptance for organizational scope; applicable leadership-agent acceptance checks; persistent access and effective governance in a fresh invocation; correct work classification and sample goal behavior; authorization boundaries and privacy limitations; no unauthorized activation; and preservation of existing approved constraints if migrating. A verified human gate may be used for an affected capability when permitted. Optional integrations, additional roles and routines may be deferred; record them explicitly. Do not activate capabilities whose required authorization or governance controls remain unresolved.
+Required bootstrap checks must be verified for the activated scope: approved canonical root charter and identified Primary/human authority; distinct Secondary and dialogue acceptance for organizational scope; applicable leadership-agent acceptance checks; verified knowledge references for each domain, persistent access and effective governance in a fresh invocation; correct work classification and sample goal behavior; authorization boundaries and privacy limitations; no unauthorized activation; and preservation of existing approved constraints if migrating. A verified human gate may be used for an affected capability when permitted. Optional integrations, additional roles and routines may be deferred; record them explicitly. Do not activate capabilities whose required authorization or governance controls remain unresolved.
 
 Full organizational bootstrap requires all six recovery checks to pass. Record partial adoption if any are missing or failed. For personal or standalone execution, recovery testing is recommended and limitations must be disclosed.
 

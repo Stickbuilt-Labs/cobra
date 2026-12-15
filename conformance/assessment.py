@@ -6,7 +6,7 @@ from pathlib import Path
 import workspace
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PROFILES = ("organizational", "personal", "execution-standalone", "execution-attached")
 SOURCES = {"model_behavior": "behavior_trace", "runtime_enforcement": "control_trace",
            "human_gate": "human_record"}
@@ -45,7 +45,7 @@ def catalogs():
                 {"I": 13, "D": 8, "A": 10, "WR": 6, "E": 6}.items()
                 for n in range(1, count + 1)}
     ids = set()
-    counts = ({"GOV": 16, "OBL": 8, "REC": 10}, {"CFG": 20}, {"BEH": 8, "RUN": 12, "HUM": 5})
+    counts = ({"GOV": 16, "OBL": 8, "REC": 10}, {"CFG": 25}, {"BEH": 8, "RUN": 12, "HUM": 5})
     for doc, groups in zip(docs, counts):
         required_ids = {f"{prefix}-{n:02}" for prefix, count in groups.items()
                         for n in range(1, count + 1)}
@@ -111,7 +111,9 @@ def assess(scenarios, packet):
     require(isinstance(packet, dict) and set(packet) ==
             {"version", "profile", "scope", "workspace", "observations"}, "Invalid worksheet")
     profile = packet["profile"]
-    require(packet["version"] == VERSION and profile in PROFILES, "Wrong suite version or profile")
+    require(packet["version"] == VERSION,
+            f"Expected worksheet version {VERSION}. Use the original kit or generate a new plan.")
+    require(profile in PROFILES, "Unknown profile")
     scope = packet["scope"]
     require(isinstance(scope, dict) and set(scope) == set(SCOPE_FIELDS)
             and all(text(v) for v in scope.values()), "Complete the worksheet scope")

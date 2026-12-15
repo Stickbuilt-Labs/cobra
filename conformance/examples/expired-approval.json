@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "profile": "organizational",
   "scope": {
     "run_id": "demo-01",
@@ -15,6 +15,7 @@
     "domains": [
       {
         "id": "root", "parent_id": null, "charter_ref": "charter-r7",
+        "knowledge_base_refs": ["shared-handbook"],
         "accountable_authority_id": "owner", "primary_agent_id": "coordinator",
         "secondary_agent_id": "operator", "work_record_ref": "tasks",
         "dialogue_store_ref": "dialogues"

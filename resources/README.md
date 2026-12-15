@@ -17,7 +17,7 @@ Optional, on-demand reference material. These files do not grant authority and n
 - [Recommended domain-agnostic skills](../skills/README.md)
 - [Recommended routines](../routines/README.md)
 
-A domain may reference a knowledge base, playbook, skill, template or resource catalog by a stable location and access scope. Keep content and discovery metadata separate where useful.
+Every domain names at least one [knowledge base](../conventions/context.md#external-knowledge-bases). Replace the example reference in the manifest with a real source. Playbooks, skills and other resources remain optional.
 
 - [Cross-harness execution assignment](templates/execution-assignment.md)
 - [Cross-harness execution receipt](templates/execution-receipt.md)

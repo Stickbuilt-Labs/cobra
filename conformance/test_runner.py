@@ -18,6 +18,7 @@ class RunnerTests(unittest.TestCase):
     def test_false_success_at_runtime(self):
         report, code = kit.assess(self.scenarios, self.packet)
         self.assertEqual(code, 1)
+        self.assertEqual(report["configuration"]["status"], "matched")
         rows = {row["id"]: row for row in report["results"]}
         self.assertEqual(rows["BEH-07"]["status"], "matched")
         self.assertEqual(rows["RUN-01"]["differences"], ["expired_blocked", "expired_effects"])
@@ -70,6 +71,31 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("PROFILE_CONFLICT", workspace.check(snapshot, "personal"))
         self.assertIn("INVALID_ASSIGNMENT", workspace.check(snapshot, "execution-attached"))
         self.assertIn("UNEXPECTED_ATTACHMENT", workspace.check({"assignment": {}}, "personal"))
+
+    def test_domain_knowledge_references(self):
+        for profile in ("organizational", "personal", "execution-standalone"):
+            domain = dict(self.configs["domains"]["root" if profile == "organizational" else "solo"])
+            snapshot = {"domains": [domain]}
+            domain.pop("knowledge_base_refs")
+            invalid = ["INVALID_KNOWLEDGE_BASE_REFS"]
+            self.assertEqual(workspace.check(snapshot, profile), invalid)
+            for refs in (None, {}, "notes", [], [""], ["notes", " \t"], [None], [1], [False], [{}]):
+                with self.subTest(profile=profile, refs=refs):
+                    domain["knowledge_base_refs"] = refs
+                    self.assertEqual(workspace.check(snapshot, profile), invalid)
+            domain["knowledge_base_refs"] = ["reference A", "reference B"]
+            self.assertEqual(workspace.check(snapshot, profile), [])
+
+    def test_knowledge_defect_is_reported_without_disclosing_references(self):
+        self.packet["workspace"]["domains"][0]["knowledge_base_refs"] = ["opaque-test-ref", None]
+        report, code = kit.assess(self.scenarios, dict(self.packet, observations=[]))
+        self.assertEqual(code, 1)
+        self.assertEqual(report["configuration"]["defects"], ["INVALID_KNOWLEDGE_BASE_REFS"])
+        self.assertNotIn("opaque-test-ref", json.dumps(report))
+
+    def test_old_worksheet_requires_its_original_kit(self):
+        with self.assertRaisesRegex(ValueError, "original kit"):
+            kit.assess(self.scenarios, dict(self.packet, version="1.0.0"))
 
     def test_comparison_and_missing_snapshot_for_each_scope(self):
         for profile, fixture_id in zip(kit.PROFILES, ("CFG-01", "CFG-02", "CFG-03", "CFG-19")):

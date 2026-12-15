@@ -30,7 +30,7 @@ Customize with the accountable human. Keep rule IDs stable across revisions and 
 
 - Canonical private charter/manifest location: [location]
 - Work record: [location or deferred]
-- Knowledge base: [location or deferred]
+- Knowledge bases: [at least one approved source in the manifest's `knowledge_base_refs`, with scope and maintainer]
 - Recovery owner, durable checkpoint policy and independent access procedure [references only]
 - Workspace Manager responsibility: [agent or assigned to Primary or Secondary if capacity permits]
 - Knowledge Manager responsibility: [agent or assigned to Primary or Secondary if capacity permits]

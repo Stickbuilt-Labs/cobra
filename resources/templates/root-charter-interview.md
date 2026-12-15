@@ -11,7 +11,8 @@ Ask only questions needed to establish a valid charter. Start with the first fou
 | Dialogue | What budget, checkpoints, escalation and approval boundaries apply to delegated work? Confirm event-driven continuation and independent review. |
 | Authority | What can the agent do without asking? Which actions always require approval (sending messages, spending money, changing access, publishing, deleting or production changes)? |
 | Scope and data | Which information or accounts may the agent access, and what must remain private or excluded? |
-| Records | Where should work and lasting knowledge live? If the computer disappeared, how could an authorized replacement recover access and progress? |
+| Knowledge | Which knowledge base should this domain use? Can it share an existing one? Who maintains each source and what may the agent read or update? |
+| Work and recovery | Where should live work be tracked? If the computer disappeared, how could an authorized replacement recover knowledge, access and progress? |
 | Organization | Are there existing companies, projects or teams that need distinct domains? Start with root only if unsure. |
 | Management | Who should manage workspace health and knowledge? Assign to either leadership agent or specialists without compromising availability or review. |
 | Preferences | Which durable behavior constraints belong in the charter? Which flexible preferences should be policies? |
