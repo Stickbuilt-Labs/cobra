@@ -1,0 +1,47 @@
+{
+  "review_version": 1,
+  "decision": "allow_local_test",
+  "reviewer_ref": "example://people/package-reviewer",
+  "approval_ref": "example://decisions/run-local-analyst-package@1",
+  "manifest_sha256": "412f4310659bbacd0c8406e0617ab8dcb761796c5aae5431fbfbb77acf03b922",
+  "source_sha256": {
+    "index.d.ts": "e8613b237a74b57346227c684826060b5f3542b490283953df70e92081dcc230",
+    "index.js": "7d4393bfda31e4c2c42b771bfe8d78406307d249f2a495d0520a008640e1f79c",
+    "package-lock.json": "b6578071c22dff13678327babbd9bd8f5284db44323dfe080f23ae6d9aa1cc40",
+    "package.json": "f586dab8c50f6b76321e7dffae86371930f7969206746fa6f9695ba3cc2015da"
+  },
+  "dependency_sha256": {
+    "node_modules/@standardagents/spec": "5640fd3407dc01fd65f022aec4b051d4ba85650fc41830e6c0b10c14f405a311",
+    "node_modules/zod": "b9af4856651c5cfe2ebe6dc1c5900de317dde2870117bd2804a46e97c15702a9"
+  },
+  "adapter_sha256": "4a2263f600650b558d9579d8c465edd3f5e05b370d0c531dc5bf8c4abb9caf5f",
+  "skill_sha256": "b7e4fd22682667fb7ecf9ac9ffc02b634596117fa90af25ad9b5373c76c2ebc1",
+  "provenance": {
+    "kind": "local_reviewed_snapshot",
+    "repository": "https://github.com/Stickbuilt-Labs/cobra",
+    "base_revision": "bcfd99140b64e05f833dc2b0a46253d2248c2a7c"
+  },
+  "skill_source_revision": "bcfd99140b64e05f833dc2b0a46253d2248c2a7c",
+  "requirements": {
+    "capability_refs": [
+      "example://capabilities/analyze-provided-observations@1"
+    ],
+    "permission_refs": [
+      "example://grants/analyze-provided-observations@1"
+    ]
+  },
+  "native": {
+    "node_major": 24,
+    "platform": "posix",
+    "specification_version": "0.2.0",
+    "sdk_version": "0.46.0"
+  },
+  "limits": {
+    "max_observations": 100,
+    "max_session_turns": 1,
+    "timeout_seconds": 2,
+    "max_output_bytes": 16384
+  },
+  "valid_from": "2026-12-14T00:00:00Z",
+  "expires_at": "2026-12-15T00:00:00Z"
+}

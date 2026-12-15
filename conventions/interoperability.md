@@ -45,6 +45,12 @@ The optional [discovery projection](agent-discovery.md) maps reviewed public des
 
 An OASF skill describes an ability; an Agent Skills package distributes instructions and supporting files. An OASF domain classifies expertise; a COBRA domain establishes an organizational boundary. Map these meanings explicitly and pin the external schema and taxonomy. See the [synthetic example](../resources/discovery/README.md) for its supported subset and validation limits.
 
+## Capability package interoperability
+
+The optional [package review mapping](capability-packages.md) uses native package metadata and dependency resolution. Agent Skills distribute on-demand instructions and supporting files. Standard Agent packages describe executable agents and composition behavior. A package name, installed dependency or native hook does not establish a COBRA role, permission or acceptance decision.
+
+The [bounded example](../resources/packages/README.md) validates one Standard Agent definition and an existing Agent Skills directory with their official tooling. Its exact SDK and runtime requirements apply only to that adapter. Other harnesses can keep their supported native formats while recording provenance, compatibility, authority and execution limits.
+
 ## Further research and proposed mappings
 
 The [external standards catalog](../references/README.md) distinguishes organizational models, runtime specifications, metadata schemas, protocols and implementation guidance. The [comparative review](../references/comparison.md) identifies possible mappings and limitations. The [tracker](../references/improvement-candidates.md) distinguishes optional reference implementations from open proposals. An A2A remote task, OASF expertise domain or native execution component must not be treated as equivalent to a COBRA organizational task, governance domain or authorized agent without an explicit mapping.
