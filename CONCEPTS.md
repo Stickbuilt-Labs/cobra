@@ -14,6 +14,7 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Agent archetype | A reusable design pattern for a category of agent, independent of any individual instance or grant of authority. |
 | Agent template | A reusable, versioned construction configuration derived from an archetype or specific requirements. |
 | Agent manifest | The declared identity, role assignments, domain, requested capabilities, approved scope, references and configuration revision of a specific agent. The optional [validated v1 format](conventions/agent-manifests.md) checks its structure and supports an explicit runtime mapping. |
+| Discovery projection | A reviewed description of an agent's public capabilities in an existing discovery format. It excludes private organizational records and grants no authority. See [agent discovery](conventions/agent-discovery.md). |
 | Capability package | A versioned collection of complementary skills, tools, resources and routines; installation does not confer authority. |
 | Agent lifecycle | Proposal, construction, verification, activation, maintenance, suspension and retirement of an agent. |
 | Domain | A recursive organizational object: a defined organizational and governance unit that can contain other domains. It can represent a person, company, project, team or event. |

@@ -133,3 +133,21 @@ Apply these checks when claiming the [validated manifest format](agent-manifests
 | External configuration loads successfully | Record configuration compatibility separately from observed behavior, runtime permissions and activation. |
 
 For an authorized pilot, test a representative harmless assignment on the target. Verify actual denied and allowed operations, bounded execution, evidence return and independent review. Record the model, harness, adapter, source revisions and losses. Apply [A-01 through A-10](../resources/templates/agent-acceptance.md) where relevant. An offline parser check cannot satisfy the whole receipt.
+
+## Optional agent capability discovery
+
+Apply these checks only when claiming the [discovery mapping](agent-discovery.md). Use the [synthetic example](../resources/discovery/README.md) for local preparation checks. Record the schema and taxonomy versions, source revisions, reviewed projection and actual observations separately from claims of live service behavior.
+
+| Scenario | Expected evidence |
+| --- | --- |
+| Project a reviewed descriptor | Only the allowlisted public fields appear. Private manifests, approval records, internal identifiers and access references remain outside the output. |
+| Add a requested package or invent a capability reference | No automatic advertised skill, installation or privilege follows. An unmapped or unapproved capability is rejected. |
+| Projection review is missing, expired or outside the intended audience | Reject preparation of the public projection. |
+| Local projection is reviewed but publication is unrequested or targets another destination | The separate publication check rejects release. A live publisher must demonstrate that disclosure is prevented at the destination. |
+| Manifest, descriptor, governance revision or generated output changes | The old review cannot validate the changed projection. Re-review against current trusted sources. |
+| Include unsupported fields, an unknown external version or a mismatched taxonomy code and name | Reject the unsupported projection. Verify external schema compatibility without silently dropping fields. |
+| Free text or a public URL contains private content | Disclosure review removes or replaces it before release. Do not infer privacy from a passing schema or allowlist check. |
+| A valid card advertises a capability | No execution authority follows. Independently establish peer identity, current permission and a bounded assignment before dispatch. |
+| Live capability scope is revoked or a service is retired | Withdraw or replace the affected listing through the approved route. Test stale caches and recheck authorization before execution. |
+
+The offline checks do not authenticate a reviewer, publish to a directory, prove endpoint availability or exercise revocation in a live service. A deployment claim additionally requires observed enforcement at disclosure and execution boundaries. Preserve the [agent acceptance](../resources/templates/agent-acceptance.md) and [A2A handoff](#optional-a2a-handoffs) requirements where applicable.

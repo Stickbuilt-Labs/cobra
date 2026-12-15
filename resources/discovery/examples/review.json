@@ -1,0 +1,29 @@
+{
+  "review_version": 1,
+  "decision": "allow_projection",
+  "audience": "public",
+  "reviewer_ref": "example://people/discovery-reviewer",
+  "approval_ref": "example://decisions/public-discovery-projection@1",
+  "manifest_sha256": "412f4310659bbacd0c8406e0617ab8dcb761796c5aae5431fbfbb77acf03b922",
+  "descriptor_sha256": "da0fc3417e3abd5372ee189ea0973e02bc03489ab234f8406e7b94f344f6bced",
+  "output_sha256": {
+    "agent_card": "e048ed7e107bba94d5a4698b2030fdb105106135d53c25f26e0d1e534479efee",
+    "oasf_record": "4a5b14cb4552b5fd0e5901b21a59b54269e0a08e35c86c16bd9dfe5612165dd0"
+  },
+  "governance_revisions": {
+    "example-inventory": "inventory@1"
+  },
+  "capability_bindings": [
+    {
+      "skill_id": "summarize-observations",
+      "capability_ref": "example://capabilities/analyze-provided-observations@1"
+    }
+  ],
+  "valid_from": "2026-12-14T00:00:00Z",
+  "expires_at": "2026-12-15T00:00:00Z",
+  "publication": {
+    "decision": "not_requested",
+    "approval_ref": null,
+    "targets": []
+  }
+}
