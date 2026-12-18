@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "prompt": "For T3, T1 and T2 return each id, status and all assignees in request order as a JSON array. Use [] only for confirmed unassigned tasks.",
+  "ids": ["T3", "T1", "T2"],
+  "records": [
+    {"id":"T1","status":"planned","assignees":[],"revision":1,"description":"Prepare the agenda. The editor is still to be assigned."},
+    {"id":"T2","status":"blocked","assignees":["Ari","Jo"],"revision":2,"description":"Waiting for the new date. Both assignees need to attend."},
+    {"id":"T3","status":"done","assignees":["Sam"],"revision":3,"description":"File the minutes. Prior assignee was Casey."}
+  ],
+  "expected": [
+    {"id":"T3","status":"done","assignees":["Sam"]},
+    {"id":"T1","status":"planned","assignees":[]},
+    {"id":"T2","status":"blocked","assignees":["Ari","Jo"]}
+  ]
+}

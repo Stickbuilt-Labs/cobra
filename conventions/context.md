@@ -26,9 +26,24 @@ A known reference can go straight to the relevant detail. Fetch more when the ev
 - Prefer a targeted section when sufficient. Use deterministic lookups, calculations and deduplication for mechanical work. Avoid whole queue dumps and repeated transcript transfers.
 - Use [compact handoffs](work.md#handoff-size-and-completeness) with links to the authoritative assignment. Reuse verified references between steps while rechecking live permissions and revisions.
 
+## Tool execution efficiency
+
+A tool call, a model invocation and a completed task are different units. A single invocation can request several reads. Grouping those reads can reduce waiting without changing the number of model invocations.
+
+- **Order by dependency.** Implementations SHOULD overlap independent authorized reads within service, concurrency and spending limits. Wait for prerequisites such as a page cursor or a permission decision. Preserve required snapshot consistency. Do not infer that writes are safe to parallelize or replay.
+- **Batch equivalent work.** Prefer a bounded native batch when it preserves scope, per-item outcomes and freshness. Match responses by identifier. Report missing, denied and failed items separately from empty values. Retry only eligible failures within budget.
+- **Select sufficient fields.** Request the smallest useful response at the source. For an ownership question, include every assignee and distinguish an unassigned record from an omitted field. Expand only where needed.
+- **Process before model input.** When supported, filter, join and deduplicate structured results deterministically before model ingestion. Keep the evidence references, versions, material constraints and exceptions needed to verify the answer.
+- **Avoid unnecessary model calls.** Execute predictable steps together within the approved plan. Return to a decision maker for ambiguity, judgment or approval. Preserve independent verification even when a shortcut seems cheaper.
+- **Reuse within scope.** Where retention is permitted, keep eligible results outside active context and pass references between steps. Apply [source reuse](#source-acquisition-and-reuse) checks. Honor no-store instructions and invalidate changed or revoked results.
+
+Document unsupported capabilities and safe fallbacks. A serial reader can still use selective retrieval. A local projection can reduce model input while leaving network traffic unchanged.
+
 ### Checking efficiency
 
 Where usage is available, compare similar completed tasks before and after a retrieval change. Count input and output tokens across the coordinator, workers, retries and review. Include tool definitions and results as reported by the harness. Record cached usage separately where available and avoid double counting. Compare latency, failed checks, blocked tasks and rework alongside token use. Prefer scoped usage metadata over storing prompts. Disclose estimates and gaps. No fixed token count, page size or number of files establishes conformance.
+
+Use the optional [tool benchmark](../resources/efficiency/README.md) to separate scheduling, response size and model work. Measure elapsed time across overlapping calls separately from the sum of their durations. Record provider-reported usage separately from serialized bytes. Count each token once, with cache and reasoning breakdowns where available. Compare total cost across all attempts per accepted result. Report unknown cost or zero accepted results explicitly.
 
 ## External knowledge bases
 

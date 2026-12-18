@@ -22,6 +22,7 @@ This guide is for the Grok Bot desktop/mobile agent product, not ordinary Grok c
 - [Operating model](operations.md): domains, agents, goals, tasks, jobs, routines and records.
 - [Storage and retrieval example](storage.md) using PostgreSQL, a private GitHub knowledge base and disposable local files.
 - [Verification and rollout](verification.md): tests, limitations and reference deployment plan.
+- [Tool efficiency pilot](verification.md#tool-efficiency-pilot) for controlled read comparisons and capability checks.
 
 ## Native mapping
 
