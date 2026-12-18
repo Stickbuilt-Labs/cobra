@@ -197,6 +197,8 @@ An archetype suggests a design; a role assigns responsibility; a manifest identi
 
 ## Test the conventions
 
+Try the [tool execution benchmark](resources/efficiency/README.md) to compare independent read strategies using synthetic records.
+
 A model can ask for renewed approval while a tool still completes a write. The [conformance kit](conformance/README.md) separates configuration checks, model responses, runtime outcomes and human review. Try the [deliberately failing example](conformance/examples/expired-approval.json) to see the distinction.
 
 With the [reference dependency](conformance/requirements.txt) installed, run the offline checks from the repository root.

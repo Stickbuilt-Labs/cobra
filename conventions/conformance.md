@@ -102,6 +102,19 @@ Apply these checks only when claiming the [A2A mapping](a2a.md). Run the [synthe
 
 Relate observations to [E-01 through E-06](../implementations/profiles.md), [dialogue checks](../resources/templates/dialogue-acceptance.md) and [recovery checks](../resources/templates/recovery-receipt.md) where applicable. Disclose untested paths. The offline example cannot establish those controls in a deployment.
 
+## Optional tool execution checks
+
+Test [tool execution efficiency](context.md#tool-execution-efficiency) with [synthetic records](../resources/efficiency/README.md). Use the same authorization and expected answers for each strategy.
+
+| Scenario | Evidence to inspect |
+| --- | --- |
+| Read independent records and a dependent page | Bounded overlap where supported, page requested only after its cursor, equivalent complete answers |
+| Unordered batch with a failed item | Correct identifiers, all assignees and an explicit gap instead of an invented empty value |
+| Reuse after a revision or permission change | Fresh evidence or refusal, no stale or out-of-scope result |
+| Benchmark a smaller response | Separate bytes, model usage and elapsed time with failures and limitations retained |
+
+Record unsupported cases separately. The offline timing exercise covers independent reads only. Verify live dependencies, authority and reuse in the target harness.
+
 ## Source reuse and working-storage cleanup
 
 Exercise the [retrieval](context.md#source-acquisition-and-reuse) and [cleanup](operations.md#working-storage-lifecycle) guidance with isolated test resources. These are target-harness scenarios; the offline kit does not execute them or establish live enforcement. Record actual retrieval and removal results separately from an agent's stated intent.
