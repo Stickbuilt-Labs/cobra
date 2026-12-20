@@ -62,6 +62,21 @@ A task has a stable ID, owning domain, accountable owner (agent or human), actio
 
 Before executing tracked organizational work, find the existing task or create one with a clear action and owner. Avoid duplicates. Keep uncommitted ideas and reference information out of the task queue. A job's internal execution checklist does not have to be copied into the work record; link relevant jobs or results when useful.
 
+## Readiness before delegated execution
+
+For tracked work selected for delegated execution, a domain MUST define how it distinguishes a submitted request from an executable assignment. Apply the same criteria across people, agents, imports and integrations. Keep exemptions for other work explicit. A record can be complete as a proposal, finding or coordination tracker and still carry no execution authority.
+
+- **At intake** the author SHOULD provide a verifiable outcome, scope and exclusions, relevant sources with rationale, dependencies, observable acceptance criteria, a reproducible check and evidence to return. Include a refusal or failure case proportionate to risk. Reuse existing records and link supporting material.
+- **Before dispatch or resumption** the selector MUST independently validate the current assignment against the domain's required fields and assess its substance. Check source relevance, feasibility, consistency, duplicate ownership, active conflicts and whether the evidence would actually demonstrate success. Verify prerequisites and authority separately. A label, prior review or author assertion alone cannot grant readiness.
+- **When a check fails** withhold the affected assignment, identify the specific omission and follow the existing selection policy for remaining work. Preserve priority and dependency order. An invalid request cannot authorize its own repair, execution or escalation.
+- **When material inputs change** invalidate stale reviews and repeat affected checks before further effects. Bind the decision and rationale to the reviewed revision. Report any checks the harness could not perform.
+
+A domain MAY use automated validation, event-driven feedback, periodic reconciliation or a human reviewer. Implementations SHOULD make repeated feedback idempotent and keep untrusted submission text separate from executable policy. No particular template, model or task system is required.
+
+### Example and verification
+
+With six review slots and five occupied, submit a complete assignment that expects two new starts. The format check passes. The substantive review must identify that only one slot is free and withhold dispatch. Submit the same request by a second channel and verify the same decision without duplicate work. Correct the expected count and verify the new revision is reviewed before selection. Withdraw authority and confirm that even a valid revision cannot start. Record the revisions, reasons and observed start counts without copying restricted material.
+
 ## Lifecycle
 
 Every tracked task MUST have an unambiguous state, permitted transitions and closure criteria. The recommended interoperable mapping is:
