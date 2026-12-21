@@ -168,3 +168,8 @@ The offline checks do not authenticate a reviewer, publish to a directory, prove
 ## Coordinated work under load
 
 For shared work exercise the [additional dialogue cases](../resources/templates/dialogue-acceptance.md#additional-cases-for-shared-work). When recommending a team size, include a [matched comparison](context.md#choosing-a-team-size). A faster run with failed acceptance cannot qualify as an improvement. Record omitted trials and limitations.
+
+
+## Optional dependency security routine
+
+For [dependency security](../routines/dependency-security.md), simulate a missed trigger, failed scan and successful scan with failed publication. Distinguish all three. Add an unlisted repository and a repository with no inputs. Account for both. Replay an advisory alias and race two routines for the final review slot. Expect one candidate and one owner. Reject report-only writes, stale verification and failed tests. A lost publication response cannot produce a duplicate. Verify resolution only on the merged revision.

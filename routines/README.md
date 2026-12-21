@@ -37,3 +37,6 @@ Apply this guidance after the routine determines what needs reporting and who ow
 Use the latest safe notification time, allowing time for the recipient to act. An optional message can wait through quiet hours. If a mandatory decision cannot wait, use a permitted urgent route or report the delivery blocker. Never infer an exception from urgency alone.
 
 See the [synthetic delivery exercise](../conformance/routine-delivery.md) for a replay and separate measures of noise and missed obligations.
+
+
+See [dependency security](dependency-security.md) for daily coverage, authorized remediation and review.
