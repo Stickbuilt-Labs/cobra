@@ -7,6 +7,9 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Model | The underlying AI inference system used for reasoning, generation or other predictions. |
 | Harness | The software environment enabling agent capabilities: context assembly, execution loops, tools, state, orchestration and controls. |
 | Workspace | A configured instance of a harness for an operating environment. Not necessarily a filesystem directory or vendor workspace object. |
+| Adoption path | How much of COBRA the user chooses to apply. [Individual practices, workspace adoption and organizational adoption](implementations/profiles.md#choose-an-adoption-path) have different scopes. |
+| Implementation profile | The role being assessed for formal checks. Organizational, execution and personal profiles retain their own acceptance criteria. |
+| Workspace audit | A read-only review of selected practices against available evidence. It grants no authority or conformance status. |
 | Agentic system | One or more workspaces, agents, humans and services cooperating to accomplish work. |
 | Agent | A configured actor using a model, instructions and available capabilities to perform work. Its identity is distinct from its model, session and credentials. |
 | Bot | A colloquial term for an agent or its automated interface. Use agent in normative text; preserve vendor-native names. |

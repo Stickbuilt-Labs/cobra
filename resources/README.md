@@ -2,6 +2,7 @@
 
 Optional, on-demand reference material. These files do not grant authority and need not be injected in every call.
 
+- [Eight individual practices](practices/README.md) with instructions, examples and checks for existing workflows
 - [Tool execution benchmark](efficiency/README.md)
 - [Root charter interview](templates/root-charter-interview.md)
 - [Root charter template](templates/root-charter.md)

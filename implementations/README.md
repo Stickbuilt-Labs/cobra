@@ -1,5 +1,7 @@
 # Implementations
 
+For an existing workflow start with a [read-only audit](../skills/cobra-audit/SKILL.md) or an [individual practice](../resources/practices/README.md). Use the guides below when you want to configure a workspace or attach an executor.
+
 COBRA maps shared conventions to the native capabilities of each platform. Choose an [implementation profile](profiles.md) (organizational, execution or personal), follow the applicable guide, and use the predefined verification criteria. A persistent organizational role is not the same as a temporary execution worker.
 
 | Platform | Profile | Guide | Status |
