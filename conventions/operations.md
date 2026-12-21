@@ -83,3 +83,26 @@ Before removal:
 5. For failed or cancelled work, retain bounded diagnostics and the evidence needed to reconcile unresolved actions. Apply explicit retention conditions to remaining scratch rather than keeping all failed work indefinitely.
 
 Record material cleanup outcomes, held resources and failures through existing operational records. Verify removal before reporting space reclaimed. A cleanup failure must remain visible; it does not imply that accepted work must be executed again. Retention periods, quotas and reclamation mechanisms belong in local policy or implementation guidance.
+
+## One-time follow-ups
+
+A follow-up is a request to reconsider one waiting item at a particular instant. It grants no permission to spend, send a message or change the task. A periodic obligation requires its own authorized routine.
+
+For every pending check the harness MUST be able to recover its owner, work ID and revision, scoped request key, due instant, expiry, cancellation condition, authorized scope and remaining retry and rescheduling limits. Use unambiguous instants with expiry later than the due time. Repeating the same request returns the existing disposition. Reject conflicting reuse. Replacement supersedes the old revision without resetting the chain budget. Cancellation is idempotent and invalidates queued wakes too.
+
+Serialize a claim against current work and cancellation state. Immediately before any effect, recheck the revision, relevant reply, open status, authority, remaining budget and time. A matching reply or cancellation recorded before that decision wins even after queuing. Ignore unrelated replies. Consume each occurrence at most once. After an effect may have started, preserve evidence and [reconcile](recoverability.md) before retrying. Cancellation cannot undo a completed action.
+
+On restart restore remaining allowances and reconcile pending work. A due check may proceed once before expiry. Expired, superseded, closed or revoked requests MUST remain inactive. Record why and surface any outstanding obligation to its authorized owner. When the chain limit is reached, stop and identify who can decide the next step. Creating a fresh key to evade the limit is prohibited.
+
+### Synthetic reply exercise
+
+Wait for a quote on a specific revision. Use a local counter, a check due at 10:00 UTC and an exclusive 11:00 UTC expiry on the same day. Reset between cases and deliver the wake twice.
+
+| Observation | Eligible checks | Evidence |
+| --- | ---: | --- |
+| Matching reply at 09:59 | 0 | Cancelled before enqueue |
+| Reply recorded after enqueue but before action | 0 | Stale claim rejected |
+| No reply by 10:00 | 1 | One consumed occurrence |
+| Restart at 11:01 or permission withdrawn | 0 | Expiry or revocation recorded |
+
+Allow one deferral within the approved horizon. Defer once, restart and request another. Expect a stopped chain with a named decision owner and zero outbound messages. Recreating this check every hour would bypass the limit.
