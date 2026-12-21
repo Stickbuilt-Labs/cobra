@@ -70,3 +70,17 @@ Keep one accountable owner for each conflicting effect. Compare the intended cha
 Where multiple dialogues draw from one limited service, implementations MUST account for their combined use within the authorized allocation. Link children to the actual shared allowance. Subdivide it or reserve against it atomically before dispatch, including retries. Serialize access if reliable concurrent reservations are unavailable. Protect capacity for current permission checks, verification and reconciliation ahead of optional scans. Release unused holds on confirmed settlement, preserve uncertain charges through restart and defer when capacity cannot be established. Sharing a limit grants no access to another participant’s data.
 
 For consequential or disputed factual judgments, reviewers SHOULD record an initial assessment from authorized original evidence before seeing peer verdicts. Keep governing instructions visible. Record the source revision, finding and unresolved questions, then compare with the draft. Count copied summaries from one origin as a single line of evidence. Preserve material dissent and route unresolved conflicts to the accountable decision maker. A deterministic check can suffice. Label draft-visible critique and disclose any inability to isolate the first assessment.
+
+## Asynchronous event intake
+
+A transport receipt confirms arrival. **Acceptance** means the receiver has taken responsibility for recovery. **Settlement** records a verified outcome or an explicit terminal disposition for one event. Neither receipt nor acceptance proves the work finished.
+
+Before acknowledging acceptance, the receiver MUST persist or reliably retain the source, authorized scope, event ID, revision or content fingerprint, recoverable reference and processing state. A durable upstream log plus a saved cursor suffices when retention covers recovery and the cursor cannot skip unsettled work. Keep gaps separately or advance only through the contiguous settled prefix. If storage fails, leave responsibility with the sender or upstream log. Event content never grants authority.
+
+Treat identical deliveries under the same source, scope and ID as retries. Flag conflicting content under that key for reconciliation. Preserve distinct identities across domains. Serialize conflicting updates to the same work through a single current owner or equivalent conditional writes. Independent work can proceed concurrently.
+
+Receivers MAY batch compatible items and SHOULD bound batch size and waiting time. Preserve access boundaries, ordering and deadlines. Record each disposition independently. After interruption, resume only outstanding items and [reconcile uncertain effects](recoverability.md) before retrying.
+
+### Intake exercise
+
+Use a local counting sink and one source. Deny the first write for domain X event A. Expect zero acceptances. Restore storage and deliver X/A twice, X/B and Y/A. Expect three scoped records. Settle both A records, interrupt B before its effect and restart with a retry of X/A. Only X/B should remain outstanding. Finish B and verify one effect per scoped record. Replay X/A with changed content and expect a conflict with no fourth effect. Retain the acceptance and settlement trace separately from effect counts.
