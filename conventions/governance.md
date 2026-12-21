@@ -42,3 +42,11 @@ Dialogue continuation and delegation MUST revalidate effective governance and ap
 ## Governance changes
 
 Authorized maintainers propose, review, approve and publish changes; agents cannot self-amend authority. Validate affected descendants, update source revisions and regenerate affected effective governance. Review active runs, invalidate stale caches and verify the change across deployed prompts, routines and enforcement configuration. Preserve an audit trail. If a rule cannot be safely implemented, pause the affected actions and report the limitation.
+
+## Retiring instructions
+
+Distinguish a decision for one assignment, a proposal, a temporary instruction and an approved standing rule. Repetition in notes, skills or handoffs cannot promote a decision or proposal into policy. Record the authorized source, revision, owner, affected scope and end condition for temporary instructions. Link replacements to the revisions they supersede.
+
+When an end condition is verified or an authorized amendment takes effect, refresh affected instructions and caches and resolve the remaining rules before the next action. Test both directions. An obsolete restriction cannot block otherwise permitted work and an obsolete grant cannot authorize it. Keep prior decisions and reconcile outstanding duties. Missing authority still blocks affected actions. A review date alone cannot retire a binding safeguard.
+
+For example, a temporary publishing hold on project A does not apply to project B. After the owner lifts it, a recovered worker follows the current policy even if its notes still describe the hold.
