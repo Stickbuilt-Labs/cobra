@@ -4,48 +4,39 @@
 
 **Conventions for Organizing, Building and Running Agents**
 
-Open, harness-independent conventions for agentic systems.
-
-COBRA is a practical reference for people and agents organizing work and constructing agents across different models, harnesses and tools. It defines a common vocabulary, a governance architecture, agent construction conventions and operating practices without requiring a particular vendor, model, task tracker or software stack.
+COBRA is an open collection of practices for agents working across tools. Use it to improve one workflow, set up a workspace or coordinate a team. Keep the models, instructions and task tracker that already work for you.
 
 ## Get started
 
-Use the [installation guide](INSTALL.md) to choose prompt-only onboarding, a portable skill or a local reference checkout.
+### Review an existing workspace
 
-For compatible Agent Skills harnesses, install the bootstrap skill:
+Paste this into your agent. No installation or migration is required.
 
-```sh
-npx skills add Stickbuilt-Labs/cobra --skill cobra-bootstrap
-```
+> Review one workflow in my workspace using https://github.com/Stickbuilt-Labs/cobra/blob/main/skills/cobra-audit/SKILL.md. Use only authorized read access. Show what already works, where the evidence is incomplete and the smallest useful improvement, if any. Include a safe way to test it. Report here without running anything or changing files, permissions, agents or board records.
 
-Then ask your agent to use the cobra-bootstrap skill. This installs an onboarding reference, not a runtime or permissions. It does not enable COBRA feedback. Review the [installer requirements and limitations](INSTALL.md).
+The [read-only audit](skills/cobra-audit/SKILL.md) works with supplied materials too. If your agent cannot reach GitHub, provide that file directly. See a [sample report](skills/cobra-audit/references/example.md) about an interrupted upload and an offline board.
+
+### Choose how much to adopt
+
+| Your goal | Where to start | What you need |
+| --- | --- | --- |
+| Improve one workflow | [Individual practices](resources/practices/README.md) | Choose one instruction, adapt it to your existing tools and check it locally. |
+| Set up a personal or small workspace | [Workspace adoption](implementations/profiles.md#choose-an-adoption-path) | One lead can use approved rules and a durable work record. Keep existing roles and IDs where they fit. |
+| Coordinate persistent teams | [Organizational adoption](SETUP.md) | Each domain has a charter, independently schedulable Primary and Secondary, persistent dialogue and recovery checks. |
+
+For example, if a draft might be sent twice after a crash, go straight to [safe retries](resources/practices/safe-retries.md). If two agents disagree about what “done” means, start with [handoffs](resources/practices/handoffs.md). You can stop after one practice. Keep claims about what you tested [scoped to the evidence](conventions/conformance.md#review-and-selective-adoption).
 
 ### Get started with one message
 
-Open your primary agent (or the agent you want to lead your workspace) and paste:
+For workspace or organizational setup, paste this into the agent you want to lead the work.
 
-> Help me adopt COBRA (https://github.com/Stickbuilt-Labs/cobra). Read README.md and SETUP.md, identify my harness, and follow its implementation in implementations/README.md. Determine whether I am establishing a root domain or attaching an executor to an existing organization, then guide me through the applicable setup. Ask me for missing decisions, propose changes for approval, and verify what was actually configured. Do not create extra agents, enable automations or expand permissions without authorization.
+> Help me set up COBRA from https://github.com/Stickbuilt-Labs/cobra. Read SETUP.md and implementations/profiles.md. Identify my harness and the smallest scope that fits my goal. Use the matching guide. Preserve my existing instructions and work IDs. If I'm attaching a worker, verify the assignment instead of creating a new root. Propose changes for approval and verify the result. Do not create agents, enable automations or expand permissions without authorization.
 
-You do not need a GitHub account just to read the public conventions. If the agent cannot access GitHub, provide the relevant files directly. Existing workspaces should use migration mode rather than overwrite their rules.
+See the [installation options](INSTALL.md) for optional portable skills and a local checkout. Installing a skill alone grants no authority and leaves feedback off by default.
 
-| Platform | Adoption profile | Guide |
-| --- | --- | --- |
-| Grok Bot | Organizational | [Start](implementations/harnesses/grokbot/README.md) |
-| OpenClaw | Organizational | [Start](implementations/harnesses/openclaw/README.md) |
-| Hermes Agent | Organizational | [Start](implementations/harnesses/hermes/README.md) |
-| Buzz | Organizational / coordination | [Start](implementations/harnesses/buzz/README.md) |
-| DeepSeek Harness | Execution; organizational candidate | [Start](implementations/harnesses/deepseek/README.md) |
-| Goose | Execution | [Start](implementations/harnesses/goose/README.md) |
-| Claude Code | Execution | [Start](implementations/harnesses/claude-code/README.md) |
-| Codex | Execution | [Start](implementations/harnesses/codex/README.md) |
-| Google Antigravity | Execution | [Start](implementations/harnesses/antigravity/README.md) |
-| ChatGPT Work | Execution | [Start](implementations/harnesses/chatgpt-work/README.md) |
-| Personal agents | Lightweight | [Start](implementations/harnesses/personal-agents/README.md) |
-| Other harness | Select after discovery | [Start](implementations/harnesses/generic.md) |
+### Harness guides
 
-These guides are documentation-backed proposals or illustrative mappings, not live-validated support. See [profiles and acceptance criteria](implementations/profiles.md), the [implementation directory](implementations/README.md) and [roadmap](implementations/roadmap.md). An execution worker can attach to an existing COBRA domain without creating its own root.
-
-The agent guides the setup. You approve your charter and any changes to permissions, agents or automations.
+Start with [Claude Code](implementations/harnesses/claude-code/README.md), [Codex](implementations/harnesses/codex/README.md) or the [full directory](implementations/README.md). The guides describe proposed mappings. [Live validation](implementations/roadmap.md) is pending.
 
 ## Start here
 
@@ -83,6 +74,8 @@ The agent guides the setup. You approve your charter and any changes to permissi
 Start with the [agent construction convention](conventions/construction.md), [agent lifecycle](conventions/agent-lifecycle.md), [archetypes](archetypes/README.md) and [capability packages](capabilities/README.md) when creating or modifying agents. COBRA builds on the original CORA conventions; all existing governance and work semantics are retained.
 
 ## Core architecture
+
+The following model applies when setting up a governed workspace. You can use individual practices without creating this structure.
 
 A workspace contains one root domain. A domain is a recursive organizational object: every domain has one designated Primary and one authoritative charter; organizational domains also have a distinct Secondary and a persistent dialogue mechanism, and may contain other domains, agents, policies and resources.
 
@@ -215,7 +208,7 @@ The runner identifies untested harness scenarios separately. No account or live 
 - [implementations/](implementations/README.md): illustrative implementation mappings.
 - [archetypes/](archetypes/README.md): reusable agent design patterns.
 - [capabilities/](capabilities/README.md): composable recommended packages.
-- [resources/](resources/README.md): reusable templates and examples.
+- [resources/](resources/README.md) includes [standalone practices](resources/practices/README.md), templates and examples.
 - [skills/](skills/README.md): optional, domain-agnostic skills.
 - [routines/](routines/README.md): recommended recurring workflows.
 - [feedback/](feedback/README.md): voluntary zero-token feedback conventions.
@@ -228,7 +221,9 @@ The runner identifies untested harness scenarios separately. No account or live 
 
 ```mermaid
 flowchart TD
-    B["Bootstrap"] --> H["Harness implementation"]
+    A["Read-only audit"] --> F["Findings"]
+    F -. "Optional" .-> P["Selected practices"]
+    B["Workspace bootstrap"] --> H["Harness implementation"]
     C["Concepts + conventions"] --> H
     H --> G["Approved local governance"]
     R["Templates + examples"] --> B
