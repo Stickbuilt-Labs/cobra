@@ -164,3 +164,7 @@ Apply these checks only when claiming the [discovery mapping](agent-discovery.md
 | Live capability scope is revoked or a service is retired | Withdraw or replace the affected listing through the approved route. Test stale caches and recheck authorization before execution. |
 
 The offline checks do not authenticate a reviewer, publish to a directory, prove endpoint availability or exercise revocation in a live service. A deployment claim additionally requires observed enforcement at disclosure and execution boundaries. Preserve the [agent acceptance](../resources/templates/agent-acceptance.md) and [A2A handoff](#optional-a2a-handoffs) requirements where applicable.
+
+## Coordinated work under load
+
+For shared work exercise the [additional dialogue cases](../resources/templates/dialogue-acceptance.md#additional-cases-for-shared-work). When recommending a team size, include a [matched comparison](context.md#choosing-a-team-size). A faster run with failed acceptance cannot qualify as an improvement. Record omitted trials and limitations.

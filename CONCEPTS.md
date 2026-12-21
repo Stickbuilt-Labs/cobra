@@ -86,3 +86,7 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Approval | Authorization by an empowered human for a specific action or explicitly bounded class of actions. |
 
 See [industry mappings](conventions/interoperability.md) for terminology collisions.
+
+## Shared work
+
+A **shared allowance** limits combined consumption of a resource across assignments. A **source-first review** records a finding from original evidence before exposing other reviewers’ conclusions. See [dialogue](conventions/dialogue.md#when-several-workers-share-an-outcome) and [instruction retirement](conventions/governance.md#retiring-instructions).

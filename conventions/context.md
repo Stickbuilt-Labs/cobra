@@ -80,3 +80,9 @@ A local snapshot, checkout or index MAY be useful for repeated broad searches, o
 For retained source material, record its canonical identity, exact revision or immutable snapshot, retrieval time and permitted scope. Pin the version used for material evidence. A moving source pointer alone does not identify that version. Check freshness when the task requires current information and recheck current permissions before serving cached or indexed content. Sharing a cache MUST NOT broaden access; historical evidence never substitutes for current governance or authority.
 
 Keep source caches and disposable working copies distinct from canonical knowledge and retained evidence. Apply the [working-storage lifecycle](operations.md#working-storage-lifecycle), including its protection for active work, review and required historical versions. Measure retrieval completeness and correctness alongside transfer volume, duplication and storage use.
+
+## Choosing a team size
+
+Keep required leadership and review roles intact. Vary optional execution workers only within delegated limits. Start with deterministic processing and independent tool reads where sufficient. Split work after common setup when separate evidence sources or independent subtasks justify it. Limit expansion when dependencies, scarce tools or review queues dominate.
+
+Before recommending more workers, implementations SHOULD compare equivalent held-out assignments under the same acceptance test, authority and budget ceiling. Hold the model fixed while varying worker count. Compare a stronger approved solo route separately. Report elapsed time to equivalent verified quality, total worker time, setup, coordination, verification, review wait, rework and cost per unique acceptance including failures. Retain the smaller configuration when results are inconclusive. Recommendations confer no authority to activate workers or increase budgets.

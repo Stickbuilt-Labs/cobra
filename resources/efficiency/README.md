@@ -21,3 +21,9 @@ python3 -B -m unittest discover -s resources/efficiency
 4. Compare acceptance rate, medians and slow attempts alongside total settled cost divided by accepted results. Leave cost per result unknown for incomplete billing or zero successes. Report byte boundaries and any unmatched settings. Repeat with the same acceptance test on the second harness before attributing a difference to a particular change.
 
 For additional failure and reuse exercises see [conformance scenarios](../../conventions/conformance.md#optional-tool-execution-checks).
+
+## Optional team comparison
+
+The tool benchmark measures reads only. For [worker comparisons](../../conventions/context.md#choosing-a-team-size), rotate one, two and four workers on independent and tightly coupled examples. Grade without route labels. If one worker takes 60 seconds and two take 40 seconds to reach the same target, elapsed speedup is 1.5×. Two workers each active for 40 seconds consume 80 worker-seconds. If only the solo route passes, report the team failure and leave comparable speedup unavailable.
+
+Research background includes [Anthropic’s team trials](https://www.anthropic.com/institute/scaling-agents) and [collective failure experiments](https://www.anthropic.com/research/multi-agent-governance). Validate each harness separately.
