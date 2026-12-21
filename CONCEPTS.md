@@ -84,6 +84,8 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Execution receipt | Attributed evidence or a blocker returned to the coordinator for review. Goal acceptance is recorded separately. |
 | Routine | A recurring or event-triggered workflow. |
 | Approval | Authorization by an empowered human for a specific action or explicitly bounded class of actions. |
+| Reversible decision | A choice whose effects can be acceptably undone within authorized time, cost and risk limits; also called a two-way door. |
+| Hard-to-reverse decision | A choice with meaningful lasting consequences or effects that cannot be acceptably undone; also called a one-way door. |
 
 See [industry mappings](conventions/interoperability.md) for terminology collisions.
 

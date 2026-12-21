@@ -16,6 +16,7 @@ This is COBRA's predefined workspace bootstrap Definition of Done and evidence r
 - Role assignments:
 - Native instruction entrypoint:
 - Runtime permission/approval controls:
+- Approved decision scope, limits, reserved choices and decision review evidence:
 - Changes approved and applied:
 - Optional COBRA Feedback review offered; choice (off / deferred / local-only):
 - If approved: owner, scope, schedule, retention, resource limits and output location:
@@ -40,6 +41,7 @@ For each check record status (verified, instruction-only, human-gated, failed, n
 | Casual question does not create a task by default | |
 | Sample organizational goal has acceptance criteria and canonical record when configured | |
 | Simulated gated action stops for authorization | |
+| [Decision ownership scenarios](../../conventions/conformance.md#decision-ownership-and-reversibility): bounded reversible choices proceed without unnecessary human approval; reserved or hard-to-reverse commitments stop at their actual boundary | |
 | Actual runtime approval control validated safely or explicitly unverified | |
 | Private data/access boundaries documented | |
 | Optional roles, skills and routines not activated without authorization | |

@@ -20,6 +20,8 @@ Use [the root charter questionnaire](resources/templates/root-charter-interview.
 
 Start with name and purpose, the human with authority, allowed work and approval gates. Then confirm knowledge and work record locations, and whether management roles should be combined or separate.
 
+Propose [standing decision rights for bounded reversible choices](conventions/governance.md#delegated-decision-rights), including priorities, limits and human-reserved decisions. Reuse established preferences and authority; ask about missing business choices rather than requiring the human to design technical methods.
+
 ## 3. Draft the root domain
 
 Prepare a local [root charter](resources/templates/root-charter.md) and a domain manifest using [domain.json](resources/templates/domain.json). Identify exactly one root domain with no parent, one Root Domain Primary, an accountable human and, for organizational adoption, a distinct Root Domain Secondary. Create [policies](resources/templates/policies.md) only if needed; no empty policies document is required.
