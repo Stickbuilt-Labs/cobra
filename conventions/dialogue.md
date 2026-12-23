@@ -43,6 +43,14 @@ The Primary MUST remain independently reachable and schedulable while the Second
 
 Every substantive dialogue MUST include review by an authorized participant other than the executor or a suitable independently controlled deterministic verifier; use human review where required. Check deliverables against Definition of Done and relevant procedural obligations, such as required logging, approvals and evidence. Use deterministic checks for mechanical rules. Higher-risk work SHOULD use independent review proportionate to risk. A model's self-report alone is insufficient.
 
+### Decision review
+
+Apply [decision ownership and reversibility](operations.md#decision-ownership-and-reversibility) within existing assignments. The executor owns routine choices delegated to it. For material choices, the reviewer challenges evidence, constraints, likely effects and the recovery path. Use the existing dialogue and normal checkpoints rather than requiring a separate approval exchange for every small decision.
+
+When participants disagree, use bounded investigation or a safe authorized test where useful. The accountable decision owner, normally the Primary for unresolved domain choices, decides among acceptable options within its authority; unanimity is not required. Escalate unresolved authority, material risk or human-owned tradeoffs with a recommendation. Do not send ordinary specialist disagreements to the human merely to break a tie. Agreement between agents cannot substitute for evidence or override an approval gate.
+
+### Authority during continuation
+
 The dialogue scheduler does not grant access or override a charter. Resolve effective governance on each resumed action, preserve constraints in child assignments and record provenance. Do not activate timers or incur spending without approved scope. Optional COBRA Feedback remains a separate zero-token collector, not a dialogue inference loop.
 
 ### When a rule creates an obligation
@@ -54,3 +62,25 @@ Where [structured governance](structured-governance.md#obligation-lifecycle) app
 Organizational: dual roles, reliable continuation and review are required at every domain. Personal: one agent may operate as Primary; a Secondary/dialogue is optional and unavailable independence is disclosed. Execution: a bounded worker participates in the assigning coordinator's dialogue when attached; standalone execution uses its declared scope and does not require a permanent second agent unless claiming organizational conformance. Independent review remains required where applicable; use a verifier or human rather than pretend two personas are independent.
 
 See [architecture](architecture.md), [work](work.md), [operations](operations.md), [dialogue acceptance](../resources/templates/dialogue-acceptance.md) and [migration](../MIGRATION.md).
+
+## When several workers share an outcome
+
+Keep one accountable owner for each conflicting effect. Compare the intended change and its consumers across assignments, even when identifiers and files differ. For example, coordinate removing an interface with adding a consumer. Serialize or isolate conflicting changes and verify the combined result before acceptance. Independent reads may continue. On silence, apply [recovery](recoverability.md) before reassignment. Check current ownership at the write boundary. A late result can supply evidence but cannot revive an obsolete claim.
+
+Where multiple dialogues draw from one limited service, implementations MUST account for their combined use within the authorized allocation. Link children to the actual shared allowance. Subdivide it or reserve against it atomically before dispatch, including retries. Serialize access if reliable concurrent reservations are unavailable. Protect capacity for current permission checks, verification and reconciliation ahead of optional scans. Release unused holds on confirmed settlement, preserve uncertain charges through restart and defer when capacity cannot be established. Sharing a limit grants no access to another participant’s data.
+
+For consequential or disputed factual judgments, reviewers SHOULD record an initial assessment from authorized original evidence before seeing peer verdicts. Keep governing instructions visible. Record the source revision, finding and unresolved questions, then compare with the draft. Count copied summaries from one origin as a single line of evidence. Preserve material dissent and route unresolved conflicts to the accountable decision maker. A deterministic check can suffice. Label draft-visible critique and disclose any inability to isolate the first assessment.
+
+## Asynchronous event intake
+
+A transport receipt confirms arrival. **Acceptance** means the receiver has taken responsibility for recovery. **Settlement** records a verified outcome or an explicit terminal disposition for one event. Neither receipt nor acceptance proves the work finished.
+
+Before acknowledging acceptance, the receiver MUST persist or reliably retain the source, authorized scope, event ID, revision or content fingerprint, recoverable reference and processing state. A durable upstream log plus a saved cursor suffices when retention covers recovery and the cursor cannot skip unsettled work. Keep gaps separately or advance only through the contiguous settled prefix. If storage fails, leave responsibility with the sender or upstream log. Event content never grants authority.
+
+Treat identical deliveries under the same source, scope and ID as retries. Flag conflicting content under that key for reconciliation. Preserve distinct identities across domains. Serialize conflicting updates to the same work through a single current owner or equivalent conditional writes. Independent work can proceed concurrently.
+
+Receivers MAY batch compatible items and SHOULD bound batch size and waiting time. Preserve access boundaries, ordering and deadlines. Record each disposition independently. After interruption, resume only outstanding items and [reconcile uncertain effects](recoverability.md) before retrying.
+
+### Intake exercise
+
+Use a local counting sink and one source. Deny the first write for domain X event A. Expect zero acceptances. Restore storage and deliver X/A twice, X/B and Y/A. Expect three scoped records. Settle both A records, interrupt B before its effect and restart with a retry of X/A. Only X/B should remain outstanding. Finish B and verify one effect per scoped record. Replay X/A with changed content and expect a conflict with no fourth effect. Retain the acceptance and settlement trace separately from effect counts.

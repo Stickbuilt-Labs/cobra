@@ -2,7 +2,8 @@
 
 This is a curated catalog of generally useful skills, not a mandatory skill distribution system. A domain-agnostic skill can be used in different companies, projects, teams or personal domains. Cross-domain actions still require authorization.
 
-- [COBRA Bootstrap](cobra-bootstrap/SKILL.md): guided adoption, migration and verification; see [installation options](../INSTALL.md).
+- [COBRA Audit](cobra-audit/SKILL.md) reviews an existing workflow without changes. See the [example report](cobra-audit/references/example.md).
+- [COBRA Bootstrap](cobra-bootstrap/SKILL.md) guides authorized workspace setup, migration and verification. See [installation options](../INSTALL.md).
 - [Verification before completion](verification-before-completion/SKILL.md): evidence-based work verification.
 - [Simple visual presentation](simple-visual-presentation/SKILL.md): optional guidance for readable charts and comparisons.
 

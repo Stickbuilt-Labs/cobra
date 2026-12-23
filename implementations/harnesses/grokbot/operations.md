@@ -17,6 +17,12 @@ The human gives the Domain Primary a goal and Definition of Done. The Primary co
 
 For dialogue-driven Bot handoffs, provide goal/task ID, scope, constraints, acceptance criteria, relevant resources and escalation path. When the channel cannot fit the full request, point to a scoped durable note or use numbered parts and wait for all parts. Never truncate constraints silently.
 
+## Decision ownership
+
+Apply [decision ownership and reversibility](../../../conventions/operations.md#decision-ownership-and-reversibility). Carry approved decision scope, priorities, limits and reserved decisions in the assignment. Primary/Secondary dialogue resolves specialist choices using evidence and bounded review; an ordinary technical disagreement does not automatically become a human question. Verify actual consequences and recovery options, not just whether a file can be restored.
+
+For example, an authorized worker choosing between two local implementations selects an approach, checks it against acceptance criteria and returns evidence. It can restore the previous version within scope if the check fails. The Primary reviews the result. A material choice belongs in a normal progress update, while a required release approval or final human acceptance remains a separate gate. If a choice changes the approved product goal or creates an unapproved commitment, prepare the available analysis and ask for the specific human decision with a recommendation.
+
 ## Skills, routines and knowledge
 
 Use [recommended skills](../../../skills/README.md) only where relevant, and use native skill mechanisms available in the account. Inspect any third-party skill before installation. Do not assume that a directory copied to the shared computer is automatically registered or discovered.

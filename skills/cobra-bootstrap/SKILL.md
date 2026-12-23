@@ -1,11 +1,13 @@
 ---
 name: cobra-bootstrap
-description: Guide a human through adopting, configuring, migrating or verifying COBRA in an agent harness, or attaching an executor to an existing COBRA organization. Use when the user explicitly asks to adopt or review COBRA.
+description: Guide explicit COBRA workspace setup, organizational adoption, migration, bootstrap verification or attachment of an executor to a governed organization.
 ---
 
 # COBRA Bootstrap
 
 COBRA is an open reference for organizing, building and running agents. Installing this skill does not adopt governance or authorize any operational changes.
+
+For a read-only review use cobra-audit and stop after reporting. For an individual practice consult only its guide in resources/practices/. Neither request starts this procedure.
 
 1. Identify the actual harness and the user's intended adoption scope. Read the trusted COBRA reference at https://github.com/Stickbuilt-Labs/cobra, starting with README.md, SETUP.md, CONCEPTS.md and implementations/README.md. Use an existing approved local checkout or retrieve those files through authorized read-only access. Record the approved source revision; if unavailable, ask for the files rather than inventing instructions.
 2. Select the implementation profile and applicable harness guide. For a standalone workspace, follow SETUP.md and the root charter interview/template. For an executor attached to an existing organization, use the approved execution assignment and receipt; do not create a competing root.

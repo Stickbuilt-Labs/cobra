@@ -7,6 +7,9 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Model | The underlying AI inference system used for reasoning, generation or other predictions. |
 | Harness | The software environment enabling agent capabilities: context assembly, execution loops, tools, state, orchestration and controls. |
 | Workspace | A configured instance of a harness for an operating environment. Not necessarily a filesystem directory or vendor workspace object. |
+| Adoption path | How much of COBRA the user chooses to apply. [Individual practices, workspace adoption and organizational adoption](implementations/profiles.md#choose-an-adoption-path) have different scopes. |
+| Implementation profile | The role being assessed for formal checks. Organizational, execution and personal profiles retain their own acceptance criteria. |
+| Workspace audit | A read-only review of selected practices against available evidence. It grants no authority or conformance status. |
 | Agentic system | One or more workspaces, agents, humans and services cooperating to accomplish work. |
 | Agent | A configured actor using a model, instructions and available capabilities to perform work. Its identity is distinct from its model, session and credentials. |
 | Bot | A colloquial term for an agent or its automated interface. Use agent in normative text; preserve vendor-native names. |
@@ -84,5 +87,11 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Execution receipt | Attributed evidence or a blocker returned to the coordinator for review. Goal acceptance is recorded separately. |
 | Routine | A recurring or event-triggered workflow. |
 | Approval | Authorization by an empowered human for a specific action or explicitly bounded class of actions. |
+| Reversible decision | A choice whose effects can be acceptably undone within authorized time, cost and risk limits; also called a two-way door. |
+| Hard-to-reverse decision | A choice with meaningful lasting consequences or effects that cannot be acceptably undone; also called a one-way door. |
 
 See [industry mappings](conventions/interoperability.md) for terminology collisions.
+
+## Shared work
+
+A **shared allowance** limits combined consumption of a resource across assignments. A **source-first review** records a finding from original evidence before exposing other reviewers’ conclusions. See [dialogue](conventions/dialogue.md#when-several-workers-share-an-outcome) and [instruction retirement](conventions/governance.md#retiring-instructions).

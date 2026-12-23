@@ -2,6 +2,20 @@
 
 COBRA separates organizational governance from coordination and execution. A harness can serve several roles, and no new product type is required for a single-agent workspace. Profiles describe declared adoption scope, not different permission rules or automatic certification.
 
+## Choose an adoption path
+
+An [audit](../skills/cobra-audit/SKILL.md) can precede any path or end with a report alone. The path describes what you want to do. The profile determines which checks apply if you claim an implementation.
+
+| Path | Minimum useful result | Evidence and limits |
+| --- | --- | --- |
+| Individual practices | Adapt one [practice](../resources/practices/README.md) to an existing workflow. No bootstrap, charter or new roles are required. | Name the practice and the exact behavior tested. A useful change can stand alone indefinitely. It establishes no profile status. |
+| Workspace adoption | One accountable human, a designated Primary, approved governing instructions and a durable work record. Start with one workflow. | Select personal or standalone execution below and follow [setup](../SETUP.md). Preserve equivalent native records and show unresolved checks. A single lead cannot provide independent agent review. |
+| Organizational adoption | Give each domain a charter, distinct independently schedulable leads and persistent dialogue. | Apply the organizational profile, including independent review, recovery drills and the full implementation requirements. |
+
+For example, a creator can add a “Ready when” field to a board and test one handoff. The creator can later designate a lead and adopt workspace governance without replacing the board. A project folder or additional temporary worker alone never requires a child domain.
+
+An executor joining a governed organization uses the [existing assignment](../resources/templates/execution-assignment.md) and attached execution checks. It keeps the parent’s authority and work IDs. Selecting fewer practices cannot relax existing obligations or turn a failed profile check into a pass.
+
 ```mermaid
 flowchart TD
     O["Organization: domains, charter, goals"] --> C["Coordination: persistent roles, handoffs"]
