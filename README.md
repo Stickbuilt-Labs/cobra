@@ -38,6 +38,12 @@ See the [installation options](INSTALL.md) for optional portable skills and a lo
 
 Start with [Claude Code](implementations/harnesses/claude-code/README.md), [Codex](implementations/harnesses/codex/README.md) or the [full directory](implementations/README.md). The guides describe proposed mappings. [Live validation](implementations/roadmap.md) is pending.
 
+### Where does a domain keep its knowledge?
+
+Every root and child domain names **at least one [knowledge base](conventions/context.md#external-knowledge-bases)**. Several domains can use the same collection. A domain can also use multiple sources with distinct purposes.
+
+Already have a wiki, database or repository? Point `knowledge_base_refs` at its approved entry point. For a starter or a read-only review, use [ARK, Architecture for Reusable Knowledge](https://github.com/Stickbuilt-Labs/ARK). ARK offers personal and team layouts. You can use COBRA with any layout.
+
 ## Start here
 
 | Reference | Purpose |
@@ -77,7 +83,7 @@ Start with the [agent construction convention](conventions/construction.md), [ag
 
 The following model applies when setting up a governed workspace. You can use individual practices without creating this structure.
 
-A workspace contains one root domain. A domain is a recursive organizational object: every domain has one designated Primary and one authoritative charter; organizational domains also have a distinct Secondary and a persistent dialogue mechanism, and may contain other domains, agents, policies and resources.
+A workspace contains one root domain. A domain is a recursive organizational object: every domain has one designated Primary, one authoritative charter and at least one knowledge base. Organizational domains also have a distinct Secondary and a persistent dialogue mechanism. Domains can contain other domains, agents, policies and resources.
 
 Resolve applicable governance before execution, retrieve resources as needed and retain durable organizational records independently of the harness. Humans establish authorized goals; Primaries direct and delegate, Secondaries coordinate delivery and specialists execute work. Completed tasks are not proof that the goal has been achieved.
 
@@ -108,7 +114,7 @@ flowchart TD
     BP <-->|Dialogue| BS
 ```
 
-This is an illustrative workspace, not a required roster. Knowledge bases, work records and other resources can be linked to each domain within its authorized scope. See [architecture](conventions/architecture.md) and [governance](conventions/governance.md).
+This example illustrates one possible roster. Each domain declares its own knowledge sources and uses only authorized records. See [architecture](conventions/architecture.md) and [governance](conventions/governance.md).
 
 ### Dialogue-driven work
 
@@ -250,6 +256,8 @@ Existing installations retain their approved governance and records. Review the 
 COBRA is designed to complement existing agent specifications and protocols rather than duplicate them. Explore the [reference catalog](references/README.md), [comparative review](references/comparison.md) and [improvement tracker](references/improvement-candidates.md), including Moise, Oracle Agent Spec, Standard Agent Specification, OASF and A2A. These are research references, not claims of tested integration.
 
 ## Related work
+
+[Architecture for Reusable Knowledge (ARK)](https://github.com/Stickbuilt-Labs/ARK) helps an agent create a private knowledge base or review an existing one for use by a COBRA domain.
 
 [Naturally Evolving Work Theory (NEWT)](https://github.com/todobino/newt) explores the broader organizational and work-management concepts that inform COBRA. COBRA remains usable independently.
 

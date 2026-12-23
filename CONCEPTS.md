@@ -49,7 +49,7 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Durable checkpoint | A saved, verifiable record of progress from which another authorized participant can safely resume. |
 | Workspace recoverability | The ability to continue authorized work after loss of the originating execution environment. |
 | Progressive disclosure | Retrieving relevant context in stages while keeping binding governance in force. |
-| Knowledge base | An organized collection of durable information; preferably externally stored and accessible independently of the harness. |
+| Knowledge base | An organized collection of durable information. Every domain designates at least one. Multiple domains can share a collection with scoped access. See [knowledge bases](conventions/context.md#external-knowledge-bases). |
 | Skill | A reusable package of instructions and optional supporting files for a particular capability or workflow; use Agent Skills format when portable. |
 | Playbook | A documented procedure or decision guide for an operational scenario; may be a standalone resource or packaged in a skill. |
 | Workflow | A coordinated sequence or graph of work steps; may be performed by people, agents or deterministic software. |

@@ -6,6 +6,7 @@
 - Designated Domain Primary:
 - Designated Domain Secondary (required for organizational profile):
 - Dialogue store, continuation mechanism, review scope and budget policy:
+- Knowledge bases and maintainers (refer to the approved manifest's `knowledge_base_refs` and identify scope):
 - Approved by / date / revision:
 
 ## Identity and purpose

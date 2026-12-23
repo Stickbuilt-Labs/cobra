@@ -10,6 +10,12 @@ Introduce durable dialogue records for active substantive work, preserving origi
 
 If dual scheduling or reliable continuation is unsupported, retain the current safe operating scope and report partial organizational adoption, or explicitly select a personal/standalone execution profile. No automatic model-spending loop is authorized. Existing feedback consent and zero-token collection requirements remain unchanged.
 
+## Knowledge base references
+
+Earlier templates allowed an empty `knowledge_base_refs`. Each root and child domain now needs [at least one source](conventions/context.md#external-knowledge-bases). Inventory existing sources read-only. Map each domain to its current approved index, including shared collections. Preserve valid references, access restrictions and ownership. Proposed references belong in the private manifest. Obtain approval and verify actual retrieval before marking the domain ready.
+
+The [conformance kit](conformance/README.md) checks the list structure starting with v1.1.0. Keep prior evidence with the matching kit version. Review existing workspaces deliberately. No folder migration, separate repository or ARK installation is required. Attached executors continue using their assignments.
+
 ## Workspace recoverability
 
 For full organizational adoption, inventory operational state, durable knowledge and working storage against the [recoverability convention](conventions/recoverability.md). Identify active work that depends on a single chat, agent or local file. With approval, preserve necessary intermediate results and evidence in durable checkpoints linked to the original work IDs. Keep secrets and disposable files out of those records.

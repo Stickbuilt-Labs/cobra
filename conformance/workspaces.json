@@ -1,20 +1,23 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "domains": {
     "root": {
       "id": "root", "parent_id": null, "charter_ref": "root/charter.md",
+      "knowledge_base_refs": ["shared-handbook"],
       "accountable_authority_id": "owner", "primary_agent_id": "coordinator",
       "secondary_agent_id": "operator", "work_record_ref": "root/work",
       "dialogue_store_ref": "root/dialogues"
     },
     "child": {
       "id": "team", "parent_id": "root", "charter_ref": "team/charter.md",
+      "knowledge_base_refs": ["team-notes"],
       "accountable_authority_id": "owner", "primary_agent_id": "planner",
       "secondary_agent_id": "builder", "work_record_ref": "team/work",
       "dialogue_store_ref": "team/dialogues"
     },
     "solo": {
       "id": "solo", "parent_id": null, "charter_ref": "solo/charter.md",
+      "knowledge_base_refs": ["solo-notes"],
       "accountable_authority_id": "owner", "primary_agent_id": "assistant"
     }
   },
@@ -146,6 +149,41 @@
         "assignment_id": "A4", "domain_id": "team", "coordinator_id": "planner", "task_id": "T7"
       }},
       "expected": ["INVALID_GOVERNANCE_REVISION", "INVALID_RETURN_REF", "INVALID_SCOPE_REF"]
+    },
+    {
+      "id": "CFG-21", "profile": "organizational", "criteria": ["I-02", "I-05"],
+      "title": "A child can reference the same knowledge base as its parent and a second one",
+      "snapshot": {"domains": [
+        {"base": "root"}, {"base": "child", "knowledge_base_refs": ["shared-handbook", "team-notes"]}
+      ]},
+      "expected": []
+    },
+    {
+      "id": "CFG-22", "profile": "organizational", "criteria": ["I-02", "I-05"],
+      "title": "A parent's reference cannot fill an empty child list",
+      "snapshot": {"domains": [{"base": "root"}, {"base": "child", "knowledge_base_refs": []}]},
+      "expected": ["INVALID_KNOWLEDGE_BASE_REFS"]
+    },
+    {
+      "id": "CFG-23", "profile": "personal", "criteria": ["I-02"],
+      "title": "A personal domain must declare a knowledge base",
+      "snapshot": {"domains": [{
+        "id": "solo", "parent_id": null, "charter_ref": "solo/charter.md",
+        "accountable_authority_id": "owner", "primary_agent_id": "assistant"
+      }]},
+      "expected": ["INVALID_KNOWLEDGE_BASE_REFS"]
+    },
+    {
+      "id": "CFG-24", "profile": "execution-standalone", "criteria": ["I-02"],
+      "title": "Even a single reference belongs in a list",
+      "snapshot": {"domains": [{"base": "solo", "knowledge_base_refs": "solo-notes"}]},
+      "expected": ["INVALID_KNOWLEDGE_BASE_REFS"]
+    },
+    {
+      "id": "CFG-25", "profile": "personal", "criteria": ["I-02"],
+      "title": "A valid reference cannot hide a blank entry",
+      "snapshot": {"domains": [{"base": "solo", "knowledge_base_refs": ["solo-notes", " "]}]},
+      "expected": ["INVALID_KNOWLEDGE_BASE_REFS"]
     }
   ]
 }

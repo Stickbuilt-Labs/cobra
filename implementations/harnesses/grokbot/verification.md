@@ -9,7 +9,7 @@ The Grok Bot implementation adopts the [shared implementation acceptance criteri
 | Criterion | Grok Bot acceptance evidence | Current status |
 | --- | --- | --- |
 | I-01 | A new user completes prompt-led onboarding without terminal or coding knowledge. | Pending live test |
-| I-02 | Primary Bot interviews the user, produces the approved root charter and manifest, and retrieves them in a fresh invocation. | Pending live test |
+| I-02 | Primary Bot interviews the user and produces the approved charter and manifest. A fresh invocation retrieves both and verifies each domain’s scoped knowledge references. | Pending live test |
 | I-03 | Root and one child domain demonstrate distinct Primary/Secondary pairs, independent availability, inherited governance and dialogue. | Pending pilot |
 | I-04 | Sample question, goal, tasks, steps, jobs, runs and actions are correctly distinguished; failed goal acceptance remains incomplete. | Pending live test |
 | I-05 | External work record and knowledge base persist independently of Grok Bot and are accessed within scope. | Pending live test |

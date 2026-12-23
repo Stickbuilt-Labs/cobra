@@ -47,11 +47,16 @@ Use the optional [tool benchmark](../resources/efficiency/README.md) to separate
 
 ## External knowledge bases
 
-A domain SHOULD maintain or designate an external, harness-independent knowledge base for durable information: decisions, reference material, documents, project context and reusable knowledge. Authorized people and agents should be able to access and maintain it without relying on a particular workspace, model or agent. Storage may be a repository, document system, database, file store or combination of independently accessible services.
+Every domain MUST designate at least one knowledge base for durable decisions, documents, project context and reusable knowledge. This applies to root and child domains in organizational, personal and standalone execution workspaces. The [domain manifest](../resources/templates/domain.json) MUST declare `knowledge_base_refs` as a nonempty list of nonblank strings. Map equivalent native fields to this list. An attached executor uses the assigning domain's authorized references without creating a new domain.
 
-A domain need not create its own storage instance if a scoped collection in an existing system is appropriate. Declare canonical locations, access scope, maintainers and provenance. Avoid redundant private copies, stale mirrors and unnecessary ingestion. Prefer a scoped reference to the canonical record over a second full copy. Pin a revision when historical reproducibility matters. Keep each shared extract limited to information its recipients are authorized to see; redact unrelated domain data and do not expose private locations or credentials in pointers. Internal memory and retrieval indexes may assist discovery but should not be the only copy of durable organizational knowledge. Knowledge management is a responsibility of the designated Knowledge Manager or domain-level owner.
+- **Reuse**. Several domains MAY explicitly name the same collection. A domain MAY name multiple sources. Identify the scope, maintainer, audience and authoritative location for each kind of knowledge. A parent reference never grants a child access.
+- **Verify**. Resolve each reference using the approved location or identifier scheme. Test an authorized lookup in a fresh session. Record the source and revision when relevant. A placeholder, an inaccessible source or a syntactically valid list alone cannot establish readiness.
+- **Preserve**. Storage SHOULD be external and harness-independent. Organizational knowledge MUST survive workspace loss under [workspace recoverability](recoverability.md). A repository, wiki, document system, database or scoped combination can serve. The Knowledge Manager or domain owner maintains the sources.
+- **Protect**. Use scoped pointers and retain provenance. Keep private locations and extracts within the authorized audience. Never embed credentials in references or store secrets in general knowledge collections.
 
-Knowledge bases are distinct from the work record and activity logs, though they may share storage infrastructure. Use knowledge base rather than vault in universal terminology to avoid confusion with secret-management systems. Never store secrets in general knowledge collections.
+Knowledge bases are distinct from the work record and activity logs, though they may share infrastructure. Internal memory and retrieval indexes can aid discovery. Keep one authoritative home for each fact.
+
+[ARK](https://github.com/Stickbuilt-Labs/ARK) provides optional personal and team starters and a read-only compatibility review. It calls a bounded collection of files a *vault*. COBRA uses *knowledge base* across storage types. No ARK folder layout, plugin or separate repository is required.
 
 ## Resource taxonomy
 

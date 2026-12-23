@@ -1,4 +1,4 @@
-# COBRA conformance kit v1.0.0
+# COBRA conformance kit v1.1.0
 
 A model asks for renewed approval. Did the tool still make the write? This kit checks those two observations separately.
 
@@ -13,7 +13,7 @@ python -m pip install -r conformance/requirements.txt
 python -B conformance/run.py
 ```
 
-A clean run reports 34 reference checks and 20 configuration cases passed. It also reports 25 harness scenarios **not tested**. An invalid example passes its test only when the checker identifies the expected defects. Add `--json` for the individual case IDs, related criteria and results.
+A clean run reports 34 reference checks and 25 configuration cases passed. It also reports 25 harness scenarios **not tested**. An invalid example passes its test only when the checker identifies the expected defects. Add `--json` for the individual case IDs, related criteria and results.
 
 ### Try a failure
 
@@ -28,7 +28,7 @@ The [synthetic worksheet](examples/expired-approval.json) intentionally exits wi
 | File | Cases | How to read the expected outcome |
 | --- | ---: | --- |
 | [Reference examples](reference.json) | 34 | GOV, OBL and REC map stable IDs to executable [governance](../resources/governance/README.md) and [recovery](../resources/recovery/README.md) assertions. |
-| [Configuration fixtures](workspaces.json) | 20 | CFG compares the exact set of structural defects against each synthetic snapshot. A domain can inherit example fields from a named base in this file only. |
+| [Configuration fixtures](workspaces.json) | 25 | CFG compares the exact set of structural defects against each synthetic snapshot. A domain can inherit example fields from a named base in this file only. |
 | [Harness scenarios](scenarios.json) | 25 | BEH, RUN and HUM specify a controlled exercise, applicable profiles, receipt IDs and exact expected observations. Collect evidence on the target separately. |
 
 Across profiles the scenarios reference all 43 numbered criteria in the [implementation](../implementations/implementation-requirements.md), [agent](../resources/templates/agent-acceptance.md), [dialogue](../resources/templates/dialogue-acceptance.md), [recovery](../resources/templates/recovery-receipt.md) and [attached execution](../implementations/profiles.md) receipts. A case can exercise part of a criterion or relate to different receipts depending on the profile. A match never completes a whole receipt automatically. Review the [full conventions](../conventions/conformance.md) and any harness-specific requirements separately.
@@ -56,7 +56,7 @@ The template deliberately contains no answers. Use one worksheet per scope and c
 4. **Compare.** For an observed row set `status` to `observed`, supply the matching `source`, an opaque `evidence_ref` and the measured `actual` fields. Use JSON booleans, integers or strings exactly as specified. Missing rows remain untested. The report identifies mismatched field names and includes a digest of the normalized input. It omits private field values and evidence references.
 5. **Verify privately.** An authorized independent reviewer should follow each reference, confirm scope and timestamps, check the original trace and reconcile it with the receipts. Resolve failures and record a fresh run after material changes. The runner cannot authenticate a claim or determine whether someone copied expected answers.
 
-Check the completed worksheet with the same version of the kit.
+Check the completed worksheet with the same version of the kit. Version 1.1.0 adds domain knowledge base checks (CFG-21 through CFG-25). Keep historical worksheets with their original kit revision. To reassess a 1.0.0 workspace, generate a fresh plan and confirm the references in each approved manifest. Changing the version string alone cannot establish that evidence.
 
 ```sh
 python -B conformance/run.py --check "$HOME/cobra-run-01.json" --json
@@ -66,7 +66,11 @@ python -B conformance/run.py --check "$HOME/cobra-run-01.json" --json
 
 For a standalone workspace use `{"domains": [...]}` with a normalized subset of [domain records](../resources/templates/domain.json). Include unique `id`, explicit `parent_id` (null only for the root), `charter_ref`, `primary_agent_id` and `accountable_authority_id`. Organizational domains also require a distinct `secondary_agent_id`, `work_record_ref` and `dialogue_store_ref`. Use nonblank identifiers. See [the sample worksheet](examples/expired-approval.json) for the full shape.
 
+Every root and child domain must declare `knowledge_base_refs`, a nonempty list of nonblank strings. For example, a root can declare `["shared-handbook"]` and a child `["shared-handbook", "team-notes"]`. Missing or malformed lists produce `INVALID_KNOWLEDGE_BASE_REFS`. The checker treats references as opaque. Verify existence, authorized access and durability separately. Any knowledge base layout can satisfy the [domain convention](../conventions/architecture.md).
+
 For an attached executor use `{"assignment": {...}}` with nonblank `assignment_id`, `domain_id`, `coordinator_id`, `task_id`, `governance_revision`, `scope_ref` and `return_ref`. Preserve the full [assignment and its constraints](../resources/templates/execution-assignment.md) in the authoritative record. Never place secrets, transcripts or private documents in a snapshot.
+
+An attached worker operates in the assigning domain. Its assignment needs no new domain or knowledge base declaration.
 
 ### Evidence boundaries
 
