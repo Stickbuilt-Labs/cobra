@@ -42,6 +42,14 @@ Pin the external schema and taxonomy, review the exact outgoing fields and recor
 
 For an authorized rollout, verify the destination's actual disclosure controls and record the published revision. Recheck current authority before changes or rollback. An earlier record or approval cannot restore revoked capability scope. Withdraw or replace stale advertisements through the approved route and account for cached copies; retain private review evidence separately.
 
+## Optional versioned capability packages
+
+The [package review convention](conventions/capability-packages.md) is optional. Keep existing Agent Skills directories, approved installation routes, manifests and access boundaries. Use native metadata and lockfiles for executable packages; do not convert skills into another format or install the example into an active agent automatically.
+
+Record the selected source, exact dependency graph, supported runtime, prerequisites, permitted effects and execution bounds. Prepare a verified snapshot and check current authority before loading package code. Run the [synthetic example](resources/packages/README.md) and [package scenarios](conventions/conformance.md#optional-versioned-capability-packages) in an isolated test scope. Record schema compatibility, observed execution and actual enforcement separately.
+
+For an authorized rollout or rollback, stop new work on the outgoing package and reconcile unfinished effects before changing ownership. Recheck the replacement's source, dependencies, grants and limits. Retain prior evidence and canonical work IDs; no package version restores revoked authority or accepts the organizational goal.
+
 ## Existing installations
 
 ### Reversible decision ownership

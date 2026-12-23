@@ -51,6 +51,7 @@ Start with [Claude Code](implementations/harnesses/claude-code/README.md), [Code
 | [Construction](conventions/construction.md) | Agent manifests, templates, capabilities and initialization |
 | [Validated agent manifests](conventions/agent-manifests.md) | Optional schema, change review and a [portable runtime example](resources/manifest/README.md) |
 | [Agent capability discovery](conventions/agent-discovery.md) | Optional public descriptors with reviewed A2A and OASF [projections](resources/discovery/README.md) |
+| [Versioned capability packages](conventions/capability-packages.md) | Optional provenance, native dependency review and a [bounded package example](resources/packages/README.md) |
 | [Agent lifecycle](conventions/agent-lifecycle.md) | Activation, change, suspension and retirement |
 | [Context and resources](conventions/context.md) | Progressive disclosure, scoped retrieval and token efficiency |
 | [Workspace recoverability](conventions/recoverability.md) | Durable checkpoints, safe resumption and a [recovery drill](resources/recovery/README.md) |

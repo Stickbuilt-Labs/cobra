@@ -195,6 +195,25 @@ Apply these checks only when claiming the [discovery mapping](agent-discovery.md
 
 The offline checks do not authenticate a reviewer, publish to a directory, prove endpoint availability or exercise revocation in a live service. A deployment claim additionally requires observed enforcement at disclosure and execution boundaries. Preserve the [agent acceptance](../resources/templates/agent-acceptance.md) and [A2A handoff](#optional-a2a-handoffs) requirements where applicable.
 
+## Optional versioned capability packages
+
+Apply these checks only when claiming the [package review mapping](capability-packages.md). The [reference example](../resources/packages/README.md) covers a narrow deterministic package. Record its exact source, native metadata, lockfile, installed dependency contents, runtime version and review scope.
+
+| Scenario | Expected evidence |
+| --- | --- |
+| Source, package metadata, lockfile or a transitive dependency changes | The prior review cannot authorize the changed snapshot. Preserve the changed source for review and check the exact artifacts to be loaded. |
+| A dependency is missing, unexpected or incompatible | Native dependency checks fail without silently installing or upgrading packages. |
+| Native metadata declares an install script or an unsupported prerequisite | Reject the unsupported metadata before import. Check available runtime features, tools and services separately from their declarations. |
+| A requested package or permission reference is substituted for an approved capability | No authority follows. Verify the capability and required grants independently against the current assignment. |
+| Review is missing, expires during preparation or does not cover the current source and work | Reject at preflight or the final validity check immediately before worker launch. A supplied approval reference cannot authenticate itself. |
+| Newly reviewed code returns a native definition with a hook, model, tool or other unsupported feature | Import only the verified reviewed snapshot, then reject the unsupported definition before handler execution. Import-time code has already run; this validation cannot make arbitrary source safe. |
+| A session exceeds its turn budget or a handler does not return | Enforce the declared budget and host time limit, report termination and retain uncertain effects for reconciliation. |
+| A second assignment follows the first | Use the intended fresh context boundary. Do not carry over prior conversation, unrelated private data or ambient credentials as package input. |
+| A package returns a successful result | Return attributable evidence for independent review. Organizational task and goal acceptance remain separate. |
+| An existing Agent Skills directory passes its official validator | Record naming and frontmatter compatibility only. Installation, script safety, activation and authority still require their applicable checks. |
+
+The reference does not prove the safety of arbitrary package code, authenticate a human decision or supply an operating-system sandbox. A live deployment must demonstrate its real permission, isolation, termination and recovery controls before claiming that broader scope. Existing [Agent Skills installation](../INSTALL.md) and [agent acceptance](../resources/templates/agent-acceptance.md) requirements remain applicable.
+
 ## Coordinated work under load
 
 For shared work exercise the [additional dialogue cases](../resources/templates/dialogue-acceptance.md#additional-cases-for-shared-work). When recommending a team size, include a [matched comparison](context.md#choosing-a-team-size). A faster run with failed acceptance cannot qualify as an improvement. Record omitted trials and limitations.
