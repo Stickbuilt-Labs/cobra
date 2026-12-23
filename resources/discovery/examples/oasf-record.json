@@ -1,0 +1,22 @@
+{
+  "name": "https://agents.example.invalid/observation-analyst",
+  "version": "1.0.0",
+  "schema_version": "1.1.0",
+  "description": "Synthetic offline example that summarizes supplied inventory observations. No live service is deployed.",
+  "authors": [
+    "COBRA synthetic example"
+  ],
+  "created_at": "2026-12-14T00:00:00Z",
+  "skills": [
+    {
+      "id": 10302,
+      "name": "language_processing/language_generation/summarization"
+    }
+  ],
+  "domains": [
+    {
+      "id": 2002,
+      "name": "retail_and_ecommerce/inventory_management"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mapping_version": 1,
+  "decision": "allow_export",
+  "reviewer_ref": "example://people/reviewer",
+  "approval_ref": "example://decisions/export-analyst@1",
+  "manifest_sha256": "412f4310659bbacd0c8406e0617ab8dcb761796c5aae5431fbfbb77acf03b922",
+  "configuration_sha256": "1c6083aa5fbb4c62a847ecaa52a7879abe20128bae9b6f2172b285beb59a21e3",
+  "governance_revisions": {
+    "example-inventory": "inventory@1"
+  },
+  "model_binding": {
+    "ref": "example://models/analyst@1",
+    "model_id": "example-analyst-model",
+    "url": "https://model.example.invalid"
+  },
+  "allowed_tool_refs": [],
+  "manifest_base": "https://vault.example.invalid/revisions/v1/agents/"
+}

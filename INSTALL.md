@@ -1,34 +1,46 @@
-# Install or adopt COBRA
+# Review, install or adopt COBRA
 
-COBRA is a framework and reference collection, not a runtime. A skill installation gives a compatible agent a discoverable onboarding procedure; it does not establish a charter, create agents, schedule routines, change permissions or enroll anyone in feedback.
+## Use one message without installing anything
 
-## Option 1: one-message onboarding (no terminal)
+Use the [review prompt](README.md#review-an-existing-workspace) to assess an existing setup. Provide [the audit instructions](skills/cobra-audit/SKILL.md) directly if your agent cannot read GitHub. Review ends with a report. You can also pick [one practice](resources/practices/README.md) without creating a workspace.
 
-Use the starter prompt in [README.md](README.md) or the applicable [implementation guide](implementations/README.md).
+For workspace or organizational adoption, use the [setup prompt](README.md#get-started-with-one-message) and the applicable [implementation guide](implementations/README.md).
 
-## Option 2: install the portable bootstrap skill
+## Install a portable skill
 
-For harnesses supported by the open [Agent Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), run from the intended project:
+Installation is a separate change to your environment. If you want a reusable skill and your harness supports the [Agent Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), choose the one command that fits your goal. Read the limitations below before running it in the intended project.
+
+### Review an existing workflow
+
+```sh
+npx skills add Stickbuilt-Labs/cobra --skill cobra-audit
+```
+
+Ask “Use cobra-audit to review my current handoff. Keep the review read-only.” The [audit package](skills/cobra-audit/SKILL.md) includes its own checklist and example. No bootstrap is required.
+
+### Set up a workspace or attach an executor
 
 ```sh
 npx skills add Stickbuilt-Labs/cobra --skill cobra-bootstrap
 ```
 
+Ask “Use cobra-bootstrap to guide me through adopting COBRA.” Follow the same approval and verification steps as the prompt-only path.
+
+### Installer limitations
+
 The CLI requires its documented Node.js environment. Review the CLI package and source before execution; select only the intended agent and project scope. Do not use automatic confirmation or install every skill by default. The command uses a third-party installer with its own network requests and telemetry settings; see its [documentation](https://github.com/vercel-labs/skills#telemetry). COBRA feedback remains off regardless of installer telemetry settings.
 
-For reproducibility, replace the repository source with a reviewed release tag or full commit using the documented `owner/repo@revision` syntax and pin the CLI version according to your deployment policy. The unpinned command above follows the current public branch. A harness with native skill import can instead install [skills/cobra-bootstrap](skills/cobra-bootstrap/SKILL.md) according to its own documented procedure.
+For reproducibility, replace the repository source with a reviewed release tag or full commit using the documented `owner/repo@revision` syntax and pin the CLI version according to your deployment policy. The unpinned examples follow the current public branch. A harness with native skill import can use the reviewed directory for [cobra-audit](skills/cobra-audit/) or [cobra-bootstrap](skills/cobra-bootstrap/) instead.
 
-After installation, ask the agent: **Use the cobra-bootstrap skill to guide me through adopting COBRA.** Follow the same approval and verification steps as the prompt-only path. Skill discovery and actual execution vary by harness; if unsupported, use the prompt.
+Installation alone grants no authority, creates no agents and activates no routines. Discovery and execution vary by harness. End-to-end installation tests remain pending for both skills. If unsupported, use the matching prompt.
 
-This command follows the installer documentation; end-to-end COBRA skill installation has not yet been live-tested across harnesses.
-
-## Option 3: retrieve the reference repository
+## Retrieve the reference repository
 
 ```sh
 git clone https://github.com/Stickbuilt-Labs/cobra.git
 ```
 
-This creates a local reference checkout. Review and pin the intended revision, then ask the agent to read its README.md and SETUP.md. Keep private workspace governance and records outside a public checkout. Do not copy every document into persistent agent context.
+This creates a local reference checkout. Review and pin the intended revision, then start at README.md and choose the file for your intended scope. Keep private workspace governance and records outside a public checkout. Do not copy every document into persistent agent context.
 
 ## Updates and removal
 

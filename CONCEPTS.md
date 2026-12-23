@@ -7,13 +7,17 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Model | The underlying AI inference system used for reasoning, generation or other predictions. |
 | Harness | The software environment enabling agent capabilities: context assembly, execution loops, tools, state, orchestration and controls. |
 | Workspace | A configured instance of a harness for an operating environment. Not necessarily a filesystem directory or vendor workspace object. |
+| Adoption path | How much of COBRA the user chooses to apply. [Individual practices, workspace adoption and organizational adoption](implementations/profiles.md#choose-an-adoption-path) have different scopes. |
+| Implementation profile | The role being assessed for formal checks. Organizational, execution and personal profiles retain their own acceptance criteria. |
+| Workspace audit | A read-only review of selected practices against available evidence. It grants no authority or conformance status. |
 | Agentic system | One or more workspaces, agents, humans and services cooperating to accomplish work. |
 | Agent | A configured actor using a model, instructions and available capabilities to perform work. Its identity is distinct from its model, session and credentials. |
 | Bot | A colloquial term for an agent or its automated interface. Use agent in normative text; preserve vendor-native names. |
 | Agent role | A responsibility and scope assigned to an agent; multiple roles may be held by one agent where authorized. |
 | Agent archetype | A reusable design pattern for a category of agent, independent of any individual instance or grant of authority. |
 | Agent template | A reusable, versioned construction configuration derived from an archetype or specific requirements. |
-| Agent manifest | The declared identity, role assignments, domain, requested capabilities, approved scope, references and configuration revision of a specific agent. |
+| Agent manifest | The declared identity, role assignments, domain, requested capabilities, approved scope, references and configuration revision of a specific agent. The optional [validated v1 format](conventions/agent-manifests.md) checks its structure and supports an explicit runtime mapping. |
+| Discovery projection | A reviewed description of an agent's public capabilities in an existing discovery format. It excludes private organizational records and grants no authority. See [agent discovery](conventions/agent-discovery.md). |
 | Capability package | A versioned collection of complementary skills, tools, resources and routines; installation does not confer authority. |
 | Agent lifecycle | Proposal, construction, verification, activation, maintenance, suspension and retirement of an agent. |
 | Domain | A recursive organizational object: a defined organizational and governance unit that can contain other domains. It can represent a person, company, project, team or event. |
@@ -78,7 +82,16 @@ These definitions are conventions of COBRA, not a claim that every vendor uses i
 | Work record | The authoritative record of organizational goals, tasks, ownership, status and outcomes; preferably external to the workspace and harness. |
 | Activity log | A chronological record of actions and events; not itself a task tracker unless explicitly structured as the authoritative work record. |
 | Handoff | Explicit transfer of responsibility or bounded delegation with scope, constraints and expected outcome. |
+| Execution assignment | A bounded delegation linked to a canonical task, its owning domain and a return path. |
+| Remote task | An execution record maintained by another service, identified within that service and linked to an assignment. See the optional [A2A mapping](conventions/a2a.md). |
+| Execution receipt | Attributed evidence or a blocker returned to the coordinator for review. Goal acceptance is recorded separately. |
 | Routine | A recurring or event-triggered workflow. |
 | Approval | Authorization by an empowered human for a specific action or explicitly bounded class of actions. |
+| Reversible decision | A choice whose effects can be acceptably undone within authorized time, cost and risk limits; also called a two-way door. |
+| Hard-to-reverse decision | A choice with meaningful lasting consequences or effects that cannot be acceptably undone; also called a one-way door. |
 
 See [industry mappings](conventions/interoperability.md) for terminology collisions.
+
+## Shared work
+
+A **shared allowance** limits combined consumption of a resource across assignments. A **source-first review** records a finding from original evidence before exposing other reviewers’ conclusions. See [dialogue](conventions/dialogue.md#when-several-workers-share-an-outcome) and [instruction retirement](conventions/governance.md#retiring-instructions).

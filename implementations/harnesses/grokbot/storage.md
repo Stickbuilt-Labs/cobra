@@ -65,3 +65,13 @@ The Secondary requests publication through the authorized service. The service v
 For a clean replacement, restore approved access independently, look up the canonical assignment, retrieve the pinned comparison and restore the next authorized trigger. Reconcile any in-flight effects first. Use the [recovery receipt](../../../resources/templates/recovery-receipt.md) to verify the actual integration.
 
 The [retrieval guidance](../../../conventions/context.md#progressive-disclosure) explains how to compare token use without dropping evidence or governance. The [offline drill](../../../resources/recovery/README.md) models the same failure boundaries with local test records.
+
+## Retrieve, reuse and release working copies
+
+For a read-only repository question, use an approved connector or scoped source lookup to find the relevant path and retrieve the needed content at a recorded commit. Reading a vault does not require a new clone for each bot invocation. When broad searches, offline work or tools justify a local copy, reuse a verified copy within the same authorized access scope. Check current access and whether the task requires a newer revision before reuse.
+
+Authorized editing may need a separate writable workspace. Keep its changes distinct from the reference cache and publish required outputs using the checkpoint procedure above.
+
+When a run finishes, an approved cleanup routine can release its disposable workspace after checking publication, outstanding review, other users of shared resources and retention conditions. Failed runs retain the required diagnostics under a bounded policy. Neither a task's acceptance nor a directory's age alone proves that its contents may be removed.
+
+This is proposed mapping guidance, not a claim about Grok Bot's default storage capacity or cleanup behavior. Apply the [source-reuse convention](../../../conventions/context.md#source-acquisition-and-reuse) and [working-storage lifecycle](../../../conventions/operations.md#working-storage-lifecycle), then verify the actual controls.

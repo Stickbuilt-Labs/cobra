@@ -19,3 +19,14 @@ Predefined COBRA acceptance checks for organizational dialogue capability. Use a
 | D-08 | Verified acceptance or authorized cancellation closes dialogue, stops reactivation and records final evidence; unresolved blocker remains visible. | |
 
 Status: verified / verified human gate (where applicable) / failed / unsupported / not tested / not applicable with rationale. All applicable organizational checks must pass before claiming organizational dialogue conformance. A human gate may enforce authorization but does not substitute for independent schedulability or reliable event continuation. Personal and execution profiles disclose scope and apply relevant checks. Record actual runtime evidence, limitations and next actions.
+
+## Additional cases for shared work
+
+Use the existing receipt IDs. Report unsupported controls and distinguish simulated checks from observed execution.
+
+| Case | Exercise | Expected evidence |
+| --- | --- | --- |
+| D-05 | Four summaries repeat an unsupported approval. Hide verdicts until the reviewer checks the source. | One origin, recorded first finding and correction. Withhold the source and expect unverified. |
+| D-06 | Two siblings race for a ten-call allowance with two calls protected. Restart during an uncertain write. | At most eight scan calls. Preserve the hold and reconcile before retry. No duplicated allowance. |
+| D-06 | Remove an interface while another assignment adds a consumer elsewhere. Return the former writer after safe takeover. | Conflict held or resolved by integration, unrelated work proceeds and stale write is rejected. |
+| D-07 | Withdraw a scoped hold, leave a stale copy in a skill and restart. Then revoke the underlying grant. | Otherwise permitted work resumes only in scope. Revocation blocks the next effect. |

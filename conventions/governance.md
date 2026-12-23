@@ -8,6 +8,10 @@ Policies are optional and may be edited more frequently. Adopted policies MUST d
 
 Charters and policies SHOULD use concise, individually identifiable rules with provenance. Structured rules for material permissions, limits and approval requirements SHOULD be machine-evaluable. Example templates are in [resources/templates](../resources/templates/).
 
+### Delegated decision rights
+
+A charter SHOULD identify which decisions agents own within the authorized mandate, applicable time/cost/risk limits and decisions reserved for a human. Propose standing authority for [bounded reversible choices](operations.md#decision-ownership-and-reversibility) so approved work can advance without repeated permission requests. State priorities when they govern tradeoffs. Subject matter expertise does not confer authority, and accountable human authority does not imply specialist expertise. Reversibility cannot override a binding gate or supply a missing grant. Existing approved limits remain in force until deliberately amended.
+
 ### Optional machine-readable rules
 
 [Structured governance v1](structured-governance.md) defines a portable format for permissions, prohibitions, obligations, approval requirements and defaults. Keep the approved charter and policies authoritative. A workspace can adopt the format for selected actions while retaining existing controls elsewhere. The [examples](../resources/governance/README.md) show how to check an inherited approval threshold and detect a missing activity record.
@@ -42,3 +46,11 @@ Dialogue continuation and delegation MUST revalidate effective governance and ap
 ## Governance changes
 
 Authorized maintainers propose, review, approve and publish changes; agents cannot self-amend authority. Validate affected descendants, update source revisions and regenerate affected effective governance. Review active runs, invalidate stale caches and verify the change across deployed prompts, routines and enforcement configuration. Preserve an audit trail. If a rule cannot be safely implemented, pause the affected actions and report the limitation.
+
+## Retiring instructions
+
+Distinguish a decision for one assignment, a proposal, a temporary instruction and an approved standing rule. Repetition in notes, skills or handoffs cannot promote a decision or proposal into policy. Record the authorized source, revision, owner, affected scope and end condition for temporary instructions. Link replacements to the revisions they supersede.
+
+When an end condition is verified or an authorized amendment takes effect, refresh affected instructions and caches and resolve the remaining rules before the next action. Test both directions. An obsolete restriction cannot block otherwise permitted work and an obsolete grant cannot authorize it. Keep prior decisions and reconcile outstanding duties. Missing authority still blocks affected actions. A review date alone cannot retire a binding safeguard.
+
+For example, a temporary publishing hold on project A does not apply to project B. After the owner lifts it, a recovered worker follows the current policy even if its notes still describe the hold.

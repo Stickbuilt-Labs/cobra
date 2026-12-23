@@ -54,3 +54,7 @@ These responsibilities do not imply unrestricted data or governance access. A sm
 A domain is a governance boundary, not automatically a sandbox, filesystem boundary or security principal. The harness or external control layer MUST enforce corresponding access restrictions. A parent Primary does not automatically have child credentials. An agent acting in multiple domains MUST resolve active domain and applicable governance for each action. Child creation, reparenting, retirement and Primary/Secondary changes require authorization, impact review and re-resolution. Workspaces can collaborate without sharing a root or copying private context; see [collaboration](collaboration.md).
 
 The former Domain Lead role maps to Domain Primary for migration; see [migration](../MIGRATION.md).
+
+## Shared changes
+
+For work that modifies shared artifacts, apply [change integrity](change-integrity.md) to record lineage, review impact, verify integration and recover safely.

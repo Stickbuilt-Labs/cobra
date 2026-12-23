@@ -1,0 +1,23 @@
+{
+  "descriptor_version": 1,
+  "public_name": "Example observation analyst",
+  "description": "Synthetic offline example that summarizes supplied inventory observations. No live service is deployed.",
+  "version": "1.0.0",
+  "oasf_name": "https://agents.example.invalid/observation-analyst",
+  "authors": ["COBRA synthetic example"],
+  "created_at": "2026-12-14T00:00:00Z",
+  "endpoint": "https://agents.example.invalid/a2a",
+  "input_modes": ["text/plain"],
+  "output_modes": ["text/plain"],
+  "authentication": "bearer",
+  "skills": [
+    {
+      "id": "summarize-observations",
+      "name": "Summarize supplied observations",
+      "description": "Summarizes provided inventory observations without retrieving other records or changing inventory.",
+      "tags": ["analysis", "summary"],
+      "oasf_skill": {"id": 10302, "name": "language_processing/language_generation/summarization"}
+    }
+  ],
+  "domains": [{"id": 2002, "name": "retail_and_ecommerce/inventory_management"}]
+}

@@ -1,4 +1,5 @@
 {
+  "$schema": "../manifest/agent.schema.json",
   "schema_version": 1,
   "agent_id": "example-agent",
   "display_name": "Example agent",

@@ -96,3 +96,11 @@ The kit is optional. It cannot issue COBRA Verified or Certified credentials. Se
 ## Maintaining the suite
 
 Run `python -B -m unittest discover -s conformance -v` to check the runner itself. These maintenance tests are separate from the conformance results. For a failed reference case, rerun the original module using the linked example instructions. Preserve case IDs across clarifications. Allocate new IDs for changed semantics, update the catalog versions and matching runner inventory together and record the exact commit used. Review evidence again when scope or expected outcomes change.
+
+## Optional cross-harness exercise
+
+The [A2A handoff tests](../resources/a2a/README.md) run separately with Python and Node.js. They cover a synthetic assignment, interruptions, artifact checks and lost replies. They leave the v1 catalog, scenario counts and worksheet results unchanged.
+
+## Optional manifest exercise
+
+The [manifest validator and export example](../resources/manifest/README.md) check the declared record and a pinned external Agent Spec definition. The basic validator uses JSON Schema. The export tests additionally use PyAgentSpec 26.3.1. These commands leave the v1 catalogs and harness assessment results unchanged.

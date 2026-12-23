@@ -5,6 +5,10 @@
 
 OpenAI Codex project work, including custom agents and delegated execution. See the [implementation profiles](../../profiles.md) and [shared Definition of Done](../../implementation-requirements.md).
 
+## Review an existing workflow
+
+Use the [read-only prompt](../../../README.md#review-an-existing-workspace) or choose [one practice](../../../resources/practices/README.md). Check the active project directory, applicable `AGENTS.md` and overrides. Verify the delegated context separately from the parent. Stop after the requested review. Use the setup prompt below only for adoption or attachment.
+
 ## Start with one message
 
 > Help me adopt COBRA from https://github.com/Stickbuilt-Labs/cobra. Read implementations/harnesses/codex/README.md and implementations/profiles.md. Identify the actual environment and whether I am setting up a standalone workspace or attaching an executor to an existing COBRA organization. Guide me through the applicable setup, ask for missing decisions and approval, preserve existing rules, and verify the predefined completion criteria. Do not create agents, activate routines, install extensions, connect accounts or expand access without authorization.

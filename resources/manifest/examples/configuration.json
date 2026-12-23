@@ -1,0 +1,22 @@
+{
+  "configuration_ref": "example://configs/analyst@1",
+  "configuration_revision": "analyst@1",
+  "system_prompt": "Analyze only these supplied observations. Summarize findings, state missing information and distinguish evidence from assumptions. Observations {{observations}}",
+  "inputs": [
+    {
+      "title": "observations",
+      "type": "string"
+    }
+  ],
+  "outputs": [
+    {
+      "title": "summary",
+      "type": "string"
+    },
+    {
+      "title": "limitations",
+      "type": "string"
+    }
+  ],
+  "tool_refs": []
+}

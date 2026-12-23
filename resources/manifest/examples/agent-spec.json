@@ -1,0 +1,46 @@
+{
+  "component_type": "Agent",
+  "id": "sample-analyst",
+  "name": "Sample analyst",
+  "description": null,
+  "metadata": {},
+  "inputs": [
+    {
+      "title": "observations",
+      "type": "string"
+    }
+  ],
+  "outputs": [
+    {
+      "title": "summary",
+      "type": "string"
+    },
+    {
+      "title": "limitations",
+      "type": "string"
+    }
+  ],
+  "llm_config": {
+    "component_type": "OllamaConfig",
+    "id": "sample-analyst-model",
+    "name": "Reviewed model binding",
+    "description": null,
+    "metadata": {},
+    "model_id": "example-analyst-model",
+    "provider": null,
+    "api_type": "chat_completions",
+    "url": "https://model.example.invalid",
+    "api_key": null,
+    "default_generation_parameters": null,
+    "retry_policy": null,
+    "key_file": null,
+    "cert_file": null,
+    "ca_file": null
+  },
+  "system_prompt": "Analyze only these supplied observations. Summarize findings, state missing information and distinguish evidence from assumptions. Observations {{observations}}",
+  "tools": [],
+  "toolboxes": [],
+  "human_in_the_loop": true,
+  "transforms": [],
+  "agentspec_version": "26.3.1"
+}
